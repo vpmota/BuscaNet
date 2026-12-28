@@ -1,48 +1,69 @@
 import * as stylex from '@stylexjs/stylex';
 
 export const colors = stylex.defineVars({
-    navyDeep: '#020B1C',
-    navyBase: '#041430',
-    navyMid: '#082352',
-    navySurface: 'rgba(8, 32, 74, 0.54)',
-    navySurfaceHover: 'rgba(12, 44, 98, 0.68)',
-    navyPanel: 'rgba(4, 20, 48, 0.84)',
-    navyInput: 'rgba(2, 11, 28, 0.86)',
+    // Superfícies claras e limpas (alto conforto visual)
+    bgPage: '#F4F7FB',
+    bgCard: '#FFFFFF',
+    bgSoft: '#EEF4FA',
+    bgTintBlue: '#E8F4FD',
+    bgTintGold: '#FFF9E6',
+    bgTintGreen: '#ECFDF3',
+    bgTintRed: '#FEF2F2',
+    bgTintOrange: '#FFF7ED',
 
-    cyan: '#14C8FF',
-    cyanBright: '#4AE8FF',
-    cyanSoft: 'rgba(20, 200, 255, 0.14)',
-    cyanBorder: 'rgba(20, 200, 255, 0.45)',
-
-    gold: '#FFD426',
-    goldDeep: '#F5A600',
-    goldSoft: 'rgba(255, 212, 38, 0.14)',
-    goldBorder: 'rgba(255, 212, 38, 0.45)',
-
-    green: '#10B981',
-    greenSoft: 'rgba(16, 185, 129, 0.14)',
-    greenText: '#6EE7B7',
-
-    red: '#EF4444',
-    redSoft: 'rgba(239, 68, 68, 0.14)',
-    redText: '#FCA5A5',
-
+    // Textos com altíssimo contraste (WCAG AAA/AA)
+    textPrimary: '#0F2342',
+    textSecondary: '#334E68',
+    textMuted: '#5B708B',
     white: '#FFFFFF',
-    textSoft: '#B6C9E4',
-    muted: '#7C96BA',
-    line: 'rgba(182, 201, 228, 0.16)',
-    lineStrong: 'rgba(182, 201, 228, 0.30)',
+
+    // Cores da marca Busca.net adaptadas ao tema claro
+    brandBlue: '#0066CC',
+    brandBlueHover: '#0052A3',
+    brandCyan: '#009BE5',
+    brandCyanSoft: '#DDF3FF',
+
+    // Amarelo/Ouro acessível para bônus R$ 100 PIX
+    goldBg: '#FEF08A',
+    goldAccent: '#F59E0B',
+    goldText: '#854D0E',
+    goldBorder: '#FCD34D',
+
+    // Status operacionais claros (Esteira BKO & Vendedor)
+    green: '#15803D',
+    greenHover: '#166534',
+    greenSoft: '#DCFCE7',
+    greenBorder: '#86EFAC',
+
+    orange: '#C2410C',
+    orangeSoft: '#FFEDD5',
+    orangeBorder: '#FDBA74',
+
+    red: '#DC2626',
+    redSoft: '#FEE2E2',
+    redBorder: '#FCA5A5',
+
+    // Bordas suaves mas bem definidas
+    border: '#D5E0EC',
+    borderStrong: '#A9BDD4',
+    borderFocus: '#0066CC',
 });
 
 export const fonts = stylex.defineVars({
-    display: "'Space Grotesk', sans-serif",
+    display: "'Plus Jakarta Sans', 'Inter', sans-serif",
     body: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
 });
 
 export const radii = stylex.defineVars({
-    none: '0px',
-    xs: '2px',
-    sm: '4px',
-    md: '6px',
+    sm: '8px',
+    md: '12px',
+    lg: '18px',
+    xl: '24px',
     pill: '9999px',
+});
+
+export const shadows = stylex.defineVars({
+    card: '0 4px 18px rgba(15, 35, 66, 0.06)',
+    cardHover: '0 10px 28px rgba(0, 102, 204, 0.12)',
+    header: '0 2px 12px rgba(15, 35, 66, 0.06)',
 });

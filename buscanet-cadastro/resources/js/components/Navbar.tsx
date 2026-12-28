@@ -1,155 +1,172 @@
 import * as stylex from '@stylexjs/stylex';
-import { ShieldCheck, UserPlus, FileSpreadsheet } from 'lucide-react';
-import { colors, fonts, radii } from '../styles/tokens.stylex';
+import { Home, FileEdit, ClipboardCheck, Gift } from 'lucide-react';
+import { colors, fonts, radii, shadows } from '../styles/tokens.stylex';
 import { LogoMark } from './LogoMark';
 
-export type CadastroMode = 'conta' | 'contratacao';
+export type AppView = 'inicio' | 'cadastro' | 'esteira';
 
 interface NavbarProps {
-    mode: CadastroMode;
-    onModeChange: (mode: CadastroMode) => void;
+    view: AppView;
+    onViewChange: (view: AppView) => void;
+    pendingBkoCount: number;
+    vendorReturnCount: number;
 }
 
 const styles = stylex.create({
     header: {
         position: 'sticky',
         top: 0,
-        zIndex: 50,
+        zIndex: 60,
+        backgroundColor: colors.bgCard,
+        borderBottomWidth: '1.5px',
+        borderBottomStyle: 'solid',
+        borderBottomColor: colors.border,
+        boxShadow: shadows.header,
+        paddingTop: '12px',
+        paddingBottom: '12px',
+        paddingLeft: 'clamp(14px, 4vw, 44px)',
+        paddingRight: 'clamp(14px, 4vw, 44px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        gap: '16px',
-        paddingTop: '14px',
-        paddingBottom: '14px',
-        paddingLeft: 'clamp(16px, 4vw, 48px)',
-        paddingRight: 'clamp(16px, 4vw, 48px)',
-        backgroundColor: 'rgba(2, 11, 28, 0.86)',
-        backdropFilter: 'blur(18px)',
-        borderBottomWidth: '1px',
-        borderBottomStyle: 'solid',
-        borderBottomColor: colors.line,
         flexWrap: 'wrap',
+        gap: '14px',
     },
-    switcher: {
-        display: 'inline-flex',
+    brandBtn: {
+        backgroundColor: 'transparent',
+        borderWidth: 0,
+        cursor: 'pointer',
+        paddingTop: 0,
+        paddingBottom: 0,
+        paddingLeft: 0,
+        paddingRight: 0,
+    },
+    navGroup: {
+        display: 'flex',
         alignItems: 'center',
-        gap: '6px',
-        paddingTop: '4px',
-        paddingBottom: '4px',
-        paddingLeft: '4px',
-        paddingRight: '4px',
-        backgroundColor: colors.navyInput,
-        borderWidth: '1px',
-        borderStyle: 'solid',
-        borderColor: colors.line,
-        borderRadius: radii.sm,
+        flexWrap: 'wrap',
+        gap: '8px',
     },
-    switchBtn: {
+    navBtn: {
         display: 'inline-flex',
         alignItems: 'center',
         gap: '8px',
+        minHeight: '46px',
         paddingTop: '9px',
         paddingBottom: '9px',
         paddingLeft: '16px',
         paddingRight: '16px',
-        backgroundColor: 'transparent',
-        borderWidth: '1px',
+        borderRadius: radii.md,
+        borderWidth: '2px',
         borderStyle: 'solid',
         borderColor: 'transparent',
-        borderRadius: radii.xs,
-        color: colors.muted,
+        backgroundColor: {
+            default: colors.bgSoft,
+            ':hover': '#E2ECF7',
+        },
+        color: colors.textPrimary,
         fontFamily: fonts.display,
-        fontSize: '11.5px',
+        fontSize: '14.5px',
         fontWeight: 700,
-        letterSpacing: '0.12em',
-        textTransform: 'uppercase',
         cursor: 'pointer',
         transition: 'all 0.2s ease',
-        ':hover': {
-            color: colors.white,
-        },
     },
-    switchBtnActiveCyan: {
-        backgroundColor: colors.cyanSoft,
-        borderColor: colors.cyanBorder,
-        color: colors.cyan,
+    navBtnActive: {
+        backgroundColor: colors.brandBlue,
+        borderColor: colors.brandBlue,
+        color: colors.white,
     },
-    switchBtnActiveGold: {
-        backgroundColor: colors.goldSoft,
-        borderColor: colors.goldBorder,
-        color: colors.gold,
+    countPill: {
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minWidth: '22px',
+        height: '22px',
+        paddingLeft: '6px',
+        paddingRight: '6px',
+        borderRadius: radii.pill,
+        backgroundColor: colors.goldAccent,
+        color: colors.textPrimary,
+        fontSize: '12px',
+        fontWeight: 800,
     },
-    badge: {
+    bonusChip: {
         display: {
             default: 'inline-flex',
-            '@media (max-width: 900px)': 'none',
+            '@media (max-width: 1080px)': 'none',
         },
         alignItems: 'center',
         gap: '8px',
-        paddingTop: '7px',
-        paddingBottom: '7px',
-        paddingLeft: '12px',
-        paddingRight: '12px',
-        borderWidth: '1px',
-        borderStyle: 'solid',
-        borderColor: colors.line,
-        backgroundColor: 'rgba(8, 32, 74, 0.35)',
-        fontFamily: fonts.display,
-        fontSize: '10.5px',
-        fontWeight: 600,
-        letterSpacing: '0.14em',
-        textTransform: 'uppercase',
-        color: colors.textSoft,
-    },
-    dot: {
-        width: '7px',
-        height: '7px',
+        paddingTop: '8px',
+        paddingBottom: '8px',
+        paddingLeft: '14px',
+        paddingRight: '14px',
         borderRadius: radii.pill,
-        backgroundColor: colors.green,
-        boxShadow: '0 0 10px #10B981',
+        backgroundColor: colors.bgTintGold,
+        borderWidth: '1.5px',
+        borderStyle: 'solid',
+        borderColor: colors.goldBorder,
+        color: colors.goldText,
+        fontFamily: fonts.display,
+        fontSize: '13.5px',
+        fontWeight: 700,
     },
 });
 
-export function Navbar({ mode, onModeChange }: NavbarProps) {
+export function Navbar({
+    view,
+    onViewChange,
+    pendingBkoCount,
+    vendorReturnCount,
+}: NavbarProps) {
+    const totalEsteira = pendingBkoCount + vendorReturnCount;
+
     return (
         <header {...stylex.props(styles.header)}>
-            <a href="#topo" style={{ textDecoration: 'none' }} aria-label="Busca Net">
+            <button
+                type="button"
+                onClick={() => onViewChange('inicio')}
+                {...stylex.props(styles.brandBtn)}
+                aria-label="Ir para o início do Busca.net"
+            >
                 <LogoMark />
-            </a>
+            </button>
 
-            <div {...stylex.props(styles.switcher)} role="tablist" aria-label="Tipo de Cadastro">
+            <nav {...stylex.props(styles.navGroup)} aria-label="Navegação Principal">
                 <button
                     type="button"
-                    role="tab"
-                    aria-selected={mode === 'conta'}
-                    onClick={() => onModeChange('conta')}
-                    {...stylex.props(
-                        styles.switchBtn,
-                        mode === 'conta' && styles.switchBtnActiveCyan,
-                    )}
+                    onClick={() => onViewChange('inicio')}
+                    {...stylex.props(styles.navBtn, view === 'inicio' && styles.navBtnActive)}
                 >
-                    <UserPlus size={14} />
-                    <span>Cadastro de Conta</span>
+                    <Home size={18} />
+                    <span>1. Ofertas e Operadoras</span>
                 </button>
+
                 <button
                     type="button"
-                    role="tab"
-                    aria-selected={mode === 'contratacao'}
-                    onClick={() => onModeChange('contratacao')}
-                    {...stylex.props(
-                        styles.switchBtn,
-                        mode === 'contratacao' && styles.switchBtnActiveGold,
-                    )}
+                    onClick={() => onViewChange('cadastro')}
+                    {...stylex.props(styles.navBtn, view === 'cadastro' && styles.navBtnActive)}
                 >
-                    <FileSpreadsheet size={14} />
-                    <span>Ficha de Contratação</span>
+                    <FileEdit size={18} />
+                    <span>2. Fazer Cadastro</span>
                 </button>
-            </div>
 
-            <div {...stylex.props(styles.badge)}>
-                <span {...stylex.props(styles.dot)} />
-                <ShieldCheck size={14} color="#14C8FF" />
-                <span>LGPD • Identidade Única CPF</span>
+                <button
+                    type="button"
+                    onClick={() => onViewChange('esteira')}
+                    {...stylex.props(styles.navBtn, view === 'esteira' && styles.navBtnActive)}
+                >
+                    <ClipboardCheck size={18} />
+                    <span>3. Fila BKOs &amp; Vendedor</span>
+                    {totalEsteira > 0 && (
+                        <span {...stylex.props(styles.countPill)}>{totalEsteira}</span>
+                    )}
+                </button>
+            </nav>
+
+            <div {...stylex.props(styles.bonusChip)}>
+                <Gift size={16} />
+                <span>Ganhe R$ 100 no PIX após instalar!</span>
             </div>
         </header>
     );
