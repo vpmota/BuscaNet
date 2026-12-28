@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>busca net — Conectividade de Próxima Geração</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Paleta Oficial Extraída da Logo busca net */
+      --navy-deep: #020B1C;
+      --navy-base: #041430;
+      --navy-mid: #082352;
+      --navy-card: rgba(8, 32, 74, 0.48);
+      --cyan: #14C8FF;
+      --cyan-soft: rgba(20, 200, 255, 0.14);
+      --gold: #FFD426;
+      --gold-deep: #F5A600;
+      --gold-soft: rgba(255, 212, 38, 0.14);
+      --white: #FFFFFF;
+      --text-soft: #B6C9E4;
+      --muted: #7C96BA;
+      --line: rgba(182, 201, 228, 0.16);
+      --line-hi: rgba(20, 200, 255, 0.45);
+      --green: #10B981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--navy-deep);
+      color: var(--white);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .disp {
+      font-family: 'Space Grotesk', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==================== NAVBAR MINIMALISTA SPACEX ==================== */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 6vw;
+      transition: background 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+    header.scrolled {
+      background: rgba(2, 11, 28, 0.88);
+      backdrop-filter: blur(18px);
+      padding: 15px 6vw;
+      border-bottom-color: var(--line);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 11px;
+      text-decoration: none; color: var(--white);
+    }
+    .brand-word {
+      font-family: 'Segoe UI', 'Inter', sans-serif;
+      font-size: 22px; font-weight: 700; letter-spacing: -0.6px;
+    }
+    .brand-word span { color: var(--cyan); }
+
+    nav { display: flex; gap: 34px; align-items: center; }
+    nav a {
+      color: rgba(255,255,255,0.82); text-decoration: none;
+      font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; position: relative; padding-bottom: 5px;
+      transition: color 0.2s;
+    }
+    nav a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      transition: width 0.28s ease;
+    }
+    nav a:hover { color: var(--white); }
+    nav a:hover::after { width: 100%; }
+
+    /* Botão SpaceX Limpo com Wipe */
+    .sx-btn {
+      position: relative; display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 32px; border: 1.8px solid var(--white); color: var(--white);
+      background: transparent; text-decoration: none; cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; overflow: hidden; z-index: 1;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+    .sx-btn::before {
+      content: ""; position: absolute; inset: 0; background: var(--white);
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.28s cubic-bezier(0.19, 1, 0.22, 1); z-index: -1;
+    }
+    .sx-btn:hover { color: var(--navy-deep); }
+    .sx-btn:hover::before { transform: scaleY(1); }
+
+    .sx-btn.gold { border-color: var(--gold); color: var(--gold); }
+    .sx-btn.gold::before { background: var(--gold); }
+    .sx-btn.gold:hover { color: var(--navy-deep); }
+
+    .sx-btn.cyan { border-color: var(--cyan); color: var(--cyan); }
+    .sx-btn.cyan::before { background: var(--cyan); }
+    .sx-btn.cyan:hover { color: var(--navy-deep); }
+
+    .sx-btn.sm { padding: 10px 20px; font-size: 11px; border-width: 1.5px; }
+
+    /* ==================== 1. HERO FULL-BLEED 100VH ==================== */
+    .hero {
+      position: relative; height: 100vh; min-height: 700px;
+      display: flex; align-items: flex-end; padding: 0 6vw 12vh;
+      background: radial-gradient(circle at 72% 32%, #0D3575 0%, #041430 50%, #020B1C 100%);
+      overflow: hidden;
+    }
+    #heroCanvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+    .hero-glow {
+      position: absolute; bottom: -46vh; left: -12vw; width: 124vw; height: 66vh; border-radius: 50%;
+      background: radial-gradient(ellipse at top, rgba(20,200,255,0.22) 0%, rgba(255,212,38,0.06) 35%, transparent 72%);
+      border-top: 1px solid rgba(20,200,255,0.38); pointer-events: none; z-index: 1;
+    }
+    .hero-fade {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(180deg, rgba(2,11,28,0.42) 0%, rgba(2,11,28,0.05) 45%, rgba(2,11,28,0.92) 100%);
+    }
+    .hero-content { position: relative; z-index: 3; max-width: 680px; }
+    .kicker {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 14px; display: inline-flex; align-items: center; gap: 10px;
+    }
+    .kicker-line { width: 28px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--gold)); }
+    .hero h1 {
+      font-size: clamp(38px, 5.4vw, 68px); line-height: 1.02; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 16.5px; font-weight: 300; color: var(--text-soft); max-width: 540px; margin-bottom: 34px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    /* Indicador minimalista de Scroll */
+    .scroll-cue {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+      animation: floatY 2.2s ease-in-out infinite;
+    }
+    @keyframes floatY { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+
+    /* ==================== 2. LANÇAMENTOS DE CAMPANHA (FULL-BLEED SPACEX) ==================== */
+    .campaign-hero {
+      position: relative; min-height: 88vh; display: flex; align-items: flex-end;
+      padding: 100px 6vw 72px; border-top: 1px solid var(--line); overflow: hidden;
+      transition: background 0.6s ease;
+    }
+    .camp-art-bg {
+      position: absolute; right: 4vw; top: 50%; transform: translateY(-50%);
+      width: min(560px, 48vw); opacity: 0.9; pointer-events: none; z-index: 1;
+    }
+    .camp-overlay {
+      position: relative; z-index: 2; max-width: 620px; width: 100%;
+    }
+    .camp-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px; display: block;
+    }
+    .camp-overlay h2 {
+      font-size: clamp(32px, 4.4vw, 56px); line-height: 1.04; margin-bottom: 16px;
+    }
+    .camp-overlay p {
+      font-size: 15.5px; color: var(--text-soft); font-weight: 300; margin-bottom: 28px; max-width: 520px;
+    }
+    .camp-metrics {
+      display: flex; gap: 38px; border-top: 1px solid var(--line); padding-top: 20px; margin-bottom: 32px;
+    }
+    .camp-metrics strong { font-family: 'Space Grotesk', sans-serif; font-size: 26px; display: block; color: var(--white); }
+    .camp-metrics span { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+    /* Seletores limpos no rodapé do banner */
+    .camp-switcher {
+      position: relative; z-index: 3; margin-top: 44px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; width: 100%; max-width: 1120px;
+    }
+    .camp-step {
+      background: transparent; border: none; border-top: 2px solid var(--line);
+      padding: 14px 0 0; text-align: left; color: var(--muted); cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .camp-step:hover { color: var(--white); border-top-color: rgba(255,255,255,0.45); }
+    .camp-step.active { color: var(--white); border-top-color: var(--gold); }
+    .camp-step small { display: block; font-size: 10px; letter-spacing: 0.18em; color: var(--cyan); font-weight: 700; margin-bottom: 4px; }
+    .camp-step.active small { color: var(--gold); }
+    .camp-step strong { font-family: 'Space Grotesk', sans-serif; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* ==================== 3. ECOSSISTEMA DE OPERADORAS (ULTRA LIMPO) ==================== */
+    .section {
+      padding: 110px 6vw;
+      border-top: 1px solid var(--line);
+      background: var(--navy-base);
+    }
+    .section.alt-bg { background: var(--navy-deep); }
+    .sec-top {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
+      gap: 24px; margin-bottom: 48px;
+    }
+    .sec-top h2 { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; }
+    .sec-top p { color: var(--text-soft); font-size: 14.5px; max-width: 480px; font-weight: 300; }
+
+    .op-controls {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 18px; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 36px;
+    }
+    .op-tabs { display: flex; flex-wrap: wrap; gap: 26px; }
+    .op-tab {
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; padding-bottom: 10px;
+      position: relative; transition: color 0.2s;
+    }
+    .op-tab:hover { color: var(--white); }
+    .op-tab.active { color: var(--white); }
+    .op-tab.active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -17px; height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+    }
+
+    .search-input {
+      background: rgba(2, 11, 28, 0.7); border: 1px solid var(--line); color: var(--white);
+      padding: 10px 16px; font-size: 13px; width: 260px; font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { outline: none; border-color: var(--cyan); }
+
+    .op-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 18px;
+    }
+    .op-card {
+      background: var(--navy-card); border: 1px solid var(--line);
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+    .op-card:hover {
+      border-color: var(--cyan); background: rgba(12, 44, 98, 0.55); transform: translateY(-3px);
+    }
+    .op-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    }
+    .op-cat-pill { color: var(--cyan); }
+    .op-cat-pill.gold { color: var(--gold); }
+    .op-card h3 { font-size: 18px; margin: 10px 0 6px; letter-spacing: 0.03em; }
+    .op-card p { font-size: 13px; color: var(--text-soft); font-weight: 300; }
+    .op-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--line); padding-top: 14px;
+    }
+    .op-price { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 700; color: var(--white); }
+    .op-go {
+      background: none; border: none; color: var(--cyan); cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; transition: color 0.2s;
+    }
+    .op-go:hover { color: var(--gold); }
+
+    /* ==================== 4. PROGRAMA INDICADOR R$ 100 PIX (CALCULADORA) ==================== */
+    .pix-band {
+      background: radial-gradient(circle at 85% 50%, rgba(255,212,38,0.14) 0%, #041430 55%, #020B1C 100%);
+      padding: 110px 6vw; border-top: 1px solid var(--line);
+    }
+    .pix-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+    .pix-steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 34px 0;
+      border-top: 1px solid var(--line); padding-top: 26px;
+    }
+    .pix-steps strong { font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: var(--gold); display: block; margin-bottom: 5px; letter-spacing: 0.12em; }
+    .pix-steps p { font-size: 12.5px; color: var(--text-soft); font-weight: 300; }
+
+    .calc-box {
+      background: rgba(4, 20, 48, 0.8); border: 1px solid rgba(255,212,38,0.35);
+      padding: 36px; backdrop-filter: blur(12px);
+    }
+    .calc-val {
+      font-family: 'Space Grotesk', sans-serif; font-size: 52px; font-weight: 700;
+      color: var(--gold); line-height: 1.05; margin: 10px 0 4px;
+    }
+    input[type="range"] {
+      width: 100%; accent-color: var(--gold); margin: 22px 0 12px; cursor: pointer;
+    }
+
+    /* ==================== 5. NOTÍCIAS MAIS ATUAIS ==================== */
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .news-card {
+      background: var(--navy-card); border: 1px solid var(--line);
+      display: flex; flex-direction: column; overflow: hidden; cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .news-card:hover { border-color: var(--cyan); transform: translateY(-4px); }
+    .news-art {
+      height: 200px; position: relative; display: flex; align-items: flex-end; padding: 18px;
+      border-bottom: 1px solid var(--line); overflow: hidden;
+    }
+    .news-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .news-tag {
+      position: relative; z-index: 2; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; padding: 4px 10px;
+      background: rgba(2,11,28,0.82); border: 1px solid var(--line-hi); color: var(--cyan);
+    }
+    .news-body { padding: 26px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .news-date { font-size: 10.5px; color: var(--muted); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 10px; }
+    .news-body h3 { font-size: 17.5px; line-height: 1.32; margin-bottom: 12px; letter-spacing: 0.02em; }
+    .news-body p { font-size: 13.5px; color: var(--text-soft); font-weight: 300; margin-bottom: 20px; }
+    .news-read { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--white); }
+
+    /* ==================== GAVETA LATERAL DE CONTRATAÇÃO (SLIDE-OVER) ==================== */
+    .drawer-bg {
+      position: fixed; inset: 0; z-index: 2000; background: rgba(2,11,28,0.82);
+      backdrop-filter: blur(8px); display: none; justify-content: flex-end;
+    }
+    .drawer-bg.open { display: flex; }
+    .drawer {
+      width: min(490px, 100%); height: 100%; background: var(--navy-base);
+      border-left: 1px solid var(--line-hi); padding: 34px 30px; overflow-y: auto;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .field input {
+      width: 100%; background: var(--navy-deep); border: 1px solid var(--line); color: var(--white);
+      padding: 11px 13px; font-size: 13.5px; font-family: inherit;
+    }
+    .field input:focus { outline: none; border-color: var(--cyan); }
+    .bio-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
+    .bio-slot {
+      border: 1px dashed var(--line-hi); background: var(--navy-deep); padding: 14px 8px;
+      text-align: center; cursor: pointer; font-size: 11px; color: var(--text-soft); transition: 0.2s;
+    }
+    .bio-slot.done { border-style: solid; border-color: var(--green); color: #6EE7B7; background: rgba(16,185,129,0.1); }
+
+    /* Modal Notícia */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 2500; background: rgba(2,11,28,0.86);
+      backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--navy-base); border: 1px solid var(--line-hi); max-width: 620px; width: 100%; padding: 34px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 48px 6vw; background: var(--navy-deep);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+      font-size: 11.5px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase;
+    }
+
+    @media (max-width: 960px) {
+      nav { display: none; }
+      .camp-art-bg { display: none; }
+      .camp-switcher { grid-template-columns: 1fr 1fr; }
+      .pix-grid, .news-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logo Oficial Vetorizada busca net (Reutilizável) -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <linearGradient id="bnC" x1="15%" y1="10%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#4AE8FF"/><stop offset="50%" stop-color="#0CC6FF"/><stop offset="100%" stop-color="#007CE0"/>
+      </linearGradient>
+      <linearGradient id="bnG" x1="15%" y1="10%" x2="90%" y2="90%">
+        <stop offset="0%" stop-color="#FFF258"/><stop offset="50%" stop-color="#FFD426"/><stop offset="100%" stop-color="#F5A600"/>
+      </linearGradient>
+      <mask id="bnMask">
+        <rect width="512" height="512" fill="#000"/>
+        <path d="M 142 193 A 156 156 0 0 1 370 193" fill="none" stroke="#FFF" stroke-width="30" stroke-linecap="round"/>
+        <path d="M 176 226 A 110 110 0 0 1 336 226" fill="none" stroke="#FFF" stroke-width="30" stroke-linecap="round"/>
+        <path d="M 209 258 A 64 64 0 0 1 303 258" fill="none" stroke="#FFF" stroke-width="30" stroke-linecap="round"/>
+      </mask>
+      <clipPath id="bnDot"><circle cx="256" cy="296" r="25"/></clipPath>
+      <symbol id="bnLogo" viewBox="112 115 288 220">
+        <g mask="url(#bnMask)">
+          <rect x="100" y="100" width="312" height="200" fill="url(#bnC)"/>
+          <path d="M 290 120 L 410 120 L 410 210 L 268 175 Z" fill="url(#bnG)"/>
+          <path d="M 238 174 C 228 192, 224 205, 224 222 L 380 248 L 380 174 Z" fill="url(#bnG)"/>
+          <path d="M 274 224 L 340 224 L 340 282 L 266 282 C 266 260, 272 242, 274 224 Z" fill="url(#bnG)"/>
+        </g>
+        <g clip-path="url(#bnDot)">
+          <circle cx="256" cy="296" r="25" fill="url(#bnC)"/>
+          <circle cx="271" cy="283" r="18" fill="url(#bnG)"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header id="nav">
+    <a href="#topo" class="brand">
+      <svg width="38" height="30"><use href="#bnLogo"/></svg>
+      <span class="brand-word">busca <span>net</span></span>
+    </a>
+    <nav>
+      <a href="#campanhas">Campanhas</a>
+      <a href="#operadoras">Operadoras</a>
+      <a href="#indicador">Indicador PIX</a>
+      <a href="#noticias">Notícias</a>
+    </nav>
+    <button class="sx-btn sm gold" onclick="openDrawer('Vivo Fibra 600 Mega', 'R$ 119,90/mês')">Contratar Agora</button>
+  </header>
+
+  <!-- ==================== 1. HERO FULL-BLEED 100VH ==================== -->
+  <section class="hero" id="topo">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-glow"></div>
+    <div class="hero-fade"></div>
+
+    <div class="hero-content">
+      <div class="kicker"><span class="kicker-line"></span> Conectividade Sem Fronteiras</div>
+      <h1>Todas as Redes do Brasil em Uma Só Plataforma</h1>
+      <p>
+        Compare planos de <strong>24 operadoras</strong> — fibra óptica nacional, provedores regionais, MVNOs digitais e internet via satélite — com contratação biométrica segura e bônus de R$ 100 via PIX.
+      </p>
+      <div class="hero-cta">
+        <a href="#operadoras" class="sx-btn">Explorar Operadoras</a>
+        <a href="#campanhas" class="sx-btn gold">Ver Lançamentos</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>Rolar</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <!-- ==================== 2. LANÇAMENTOS DE CAMPANHA (ESTILO MISSÕES SPACEX) ==================== -->
+  <section class="campaign-hero" id="campanhas">
+    <div class="camp-art-bg" id="campArt"></div>
+
+    <div style="width:100%;">
+      <div class="camp-overlay">
+        <span class="camp-label" id="cTag"></span>
+        <h2 id="cTitle"></h2>
+        <p id="cDesc"></p>
+        <div class="camp-metrics" id="cMetrics"></div>
+        <button class="sx-btn cyan" id="cBtn">Contratar Oferta →</button>
+      </div>
+
+      <div class="camp-switcher" id="campSwitcher"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. VITRINE DAS 24 OPERADORAS (4 CATEGORIAS) ==================== -->
+  <section class="section" id="operadoras">
+    <div class="sec-top">
+      <div>
+        <div class="kicker"><span class="kicker-line"></span> Cobertura Nacional</div>
+        <h2>Operadoras &amp; Redes Parceiras</h2>
+      </div>
+      <p>Dos grandes grupos nacionais e maiores ISPs regionais às novas MVNOs digitais e internet via satélite de órbita baixa.</p>
+    </div>
+
+    <div class="op-controls">
+      <div class="op-tabs" id="opTabs">
+        <button class="op-tab active" data-cat="TODOS">Todas (24)</button>
+        <button class="op-tab" data-cat="NACIONAL">Grandes Grupos (4)</button>
+        <button class="op-tab" data-cat="REGIONAL">Regionais / ISPs (10)</button>
+        <button class="op-tab" data-cat="MVNO">MVNOs Virtuais (7)</button>
+        <button class="op-tab" data-cat="SATELITE">Via Satélite (3)</button>
+      </div>
+      <input type="text" id="opSearch" class="search-input" placeholder="Buscar operadora (ex: Vivo, Starlink)..." />
+    </div>
+
+    <div class="op-grid" id="opGrid"></div>
+  </section>
+
+  <!-- ==================== 4. PROGRAMA INDICADOR (R$ 100 PIX + CALCULADORA) ==================== -->
+  <section class="pix-band" id="indicador">
+    <div class="pix-grid">
+      <div>
+        <div class="kicker" style="color:var(--gold);"><span class="kicker-line"></span> Programa Parceiro Busca.net</div>
+        <h2 style="font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-bottom:16px;">
+          Indique Planos e Receba <span style="color:var(--gold);">R$ 100</span> via PIX
+        </h2>
+        <p style="color:var(--text-soft);font-size:15.5px;font-weight:300;max-width:540px;">
+          Com cadastro unificado por CPF (<em>Single Identity</em>), qualquer cliente pode atuar como indicador, acompanhar a telemetria da instalação em tempo real e resgatar sua comissão com comprovante auditado.
+        </p>
+
+        <div class="pix-steps">
+          <div><strong>01 / INDIQUE</strong><p>Compartilhe o plano ideal para residências ou empresas.</p></div>
+          <div><strong>02 / INSTALAÇÃO</strong><p>Acompanhe a triagem do balcão e confirme a instalação física.</p></div>
+          <div><strong>03 / PIX DIRETO</strong><p>Valide sua chave PIX e receba R$ 100 com comprovante.</p></div>
+        </div>
+
+        <button class="sx-btn gold" onclick="openDrawer('Cadastro de Indicador (CPF Único)', 'Bônus R$ 100 / venda')">Quero Ser Indicador →</button>
+      </div>
+
+      <div class="calc-box">
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;">Simulador de Ganhos Mensais</span>
+        <div class="calc-val" id="pixTotal">R$ 1.500,00</div>
+        <div style="font-size:13px;color:var(--text-soft);">Com <strong id="pixQty" style="color:#FFF;">15</strong> instalações confirmadas no mês</div>
+        <input type="range" min="1" max="50" value="15" id="pixRange" oninput="updatePixCalc(this.value)" />
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
+          <span>1 instalação (R$ 100)</span>
+          <span>50 instalações (R$ 5.000)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. NOTÍCIAS MAIS ATUAIS (RADAR TELECOM) ==================== -->
+  <section class="section alt-bg" id="noticias">
+    <div class="sec-top">
+      <div>
+        <div class="kicker"><span class="kicker-line"></span> Radar de Conectividade</div>
+        <h2>Notícias Mais Atuais</h2>
+      </div>
+      <p>Fique por dentro das novidades de 5G, expansão da fibra óptica regional, operadoras virtuais e conectividade satelital.</p>
+    </div>
+
+    <div class="news-grid" id="newsGrid"></div>
+  </section>
+
+  <!-- ==================== RODAPÉ ==================== -->
+  <footer>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <svg width="32" height="25"><use href="#bnLogo"/></svg>
+      <strong style="color:#FFF;font-size:14px;letter-spacing:0.06em;">busca net</strong>
+      <span>© 2026 • Telefonia, Fibra &amp; Satélite</span>
+    </div>
+    <div>Web Responsiva &amp; App Mobile • LGPD &amp; Biometria Segura</div>
+  </footer>
+
+  <!-- ==================== GAVETA LATERAL DE CONTRATAÇÃO (CPF ÚNICO + BIOMETRIA) ==================== -->
+  <div class="drawer-bg" id="drawerBg" onclick="if(event.target===this) closeDrawer()">
+    <div class="drawer">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+          <div>
+            <span style="font-size:10.5px;color:var(--cyan);font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Onboarding Digital Seguro</span>
+            <h3 id="dTitle" style="font-size:20px;margin-top:4px;">Contratar Plano</h3>
+            <span id="dPrice" style="font-size:13px;color:var(--gold);font-weight:600;"></span>
+          </div>
+          <button class="sx-btn sm" onclick="closeDrawer()">✕</button>
+        </div>
+
+        <div class="field">
+          <label>CPF (Teste CPF Único: 111.222.333-44)</label>
+          <input id="dCpf" placeholder="000.000.000-00" oninput="checkCpf(this.value)" />
+        </div>
+        <div id="dCpfMsg" style="display:none;padding:10px 12px;margin-bottom:14px;background:var(--cyan-soft);border-left:3px solid var(--cyan);font-size:12px;color:#E0F2FE;">
+          ✓ <strong>Identidade Única detectada:</strong> CPF já ativo como Indicador (Carlos Mendes). Dados básicos preenchidos automaticamente!
+        </div>
+
+        <div class="field"><label>Nome Completo</label><input id="dNome" placeholder="Seu nome completo" /></div>
+        <div class="field"><label>WhatsApp / Telefone</label><input id="dTel" placeholder="(00) 99999-0000" /></div>
+        <div class="field"><label>Endereço de Instalação</label><input id="dEnd" placeholder="Rua, número, bairro, cidade - UF" /></div>
+
+        <label style="font-size:10.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);">Documentos &amp; Biometria Facial (LGPD)</label>
+        <div class="bio-row">
+          <div class="bio-slot" onclick="markBio(this)">🪪<br/>RG Frente</div>
+          <div class="bio-slot" onclick="markBio(this)">📄<br/>RG Verso</div>
+          <div class="bio-slot" onclick="markBio(this)">🤳<br/>Selfie Facial</div>
+        </div>
+      </div>
+
+      <div>
+        <div id="dResult" style="display:none;padding:12px;margin-bottom:12px;background:rgba(16,185,129,0.14);border:1px solid var(--green);font-size:12.5px;color:#A7F3D0;"></div>
+        <button class="sx-btn cyan" style="width:100%;justify-content:center;" onclick="finishHire()">Enviar Proposta Segura →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE LEITURA DE NOTÍCIA ==================== -->
+  <div class="modal-bg" id="newsModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-card">
+      <span id="mTag" style="font-size:10.5px;color:var(--cyan);font-weight:700;letter-spacing:0.18em;text-transform:uppercase;"></span>
+      <h3 id="mTitle" style="font-size:24px;margin:10px 0 14px;line-height:1.2;"></h3>
+      <p id="mBody" style="font-size:14.5px;color:var(--text-soft);line-height:1.7;margin-bottom:24px;"></p>
+      <button class="sx-btn sm" onclick="document.getElementById('newsModal').classList.remove('open')">Fechar Matéria</button>
+    </div>
+  </div>
+
+  <script>
+    // Navbar transparente -> azul-marinho glass ao rolar
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ==================== HERO CANVAS: ONDAS DE FIBRA CIANO + OURO ====================
+    const cv = document.getElementById('heroCanvas'), cx = cv.getContext('2d');
+    let t = 0, stars = [];
+    function resize() {
+      cv.width = window.innerWidth; cv.height = window.innerHeight;
+      stars = Array.from({ length: 70 }, () => ({
+        x: Math.random() * cv.width, y: Math.random() * cv.height * 0.78,
+        r: Math.random() * 1.4 + 0.4, a: Math.random() * 0.6 + 0.2
+      }));
+    }
+    window.addEventListener('resize', resize); resize();
+
+    function drawHero() {
+      cx.clearRect(0, 0, cv.width, cv.height);
+      t += 0.008;
+
+      // Estrelas / nós sutis
+      stars.forEach(s => {
+        cx.fillStyle = `rgba(182, 201, 228, ${s.a * (0.65 + 0.35 * Math.sin(t * 2 + s.x))})`;
+        cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, Math.PI * 2); cx.fill();
+      });
+
+      // Feixes de fibra óptica nas cores exatas da logo (Ciano #14C8FF -> Ouro #FFD426)
+      for (let w = 0; w < 5; w++) {
+        cx.beginPath();
+        const grad = cx.createLinearGradient(0, 0, cv.width, 0);
+        grad.addColorStop(0, 'rgba(20, 200, 255, 0)');
+        grad.addColorStop(0.35, `rgba(20, 200, 255, ${0.28 - w * 0.04})`);
+        grad.addColorStop(0.68, `rgba(255, 212, 38, ${0.26 - w * 0.04})`);
+        grad.addColorStop(1, 'rgba(255, 212, 38, 0)');
+        cx.strokeStyle = grad;
+        cx.lineWidth = w === 0 ? 2.2 : 1.1;
+
+        for (let x = 0; x <= cv.width; x += 28) {
+          const y = cv.height * (0.42 + w * 0.065)
+            + Math.sin(x * 0.0026 + t + w * 0.9) * (46 + w * 10)
+            + Math.cos(x * 0.0014 - t * 0.7) * 24;
+          if (x === 0) cx.moveTo(x, y); else cx.lineTo(x, y);
+        }
+        cx.stroke();
+      }
+      requestAnimationFrame(drawHero);
+    }
+    drawHero();
+
+    // ==================== 2. LANÇAMENTOS DE CAMPANHA ====================
+    const campaigns = [
+      {
+        num: '01', short: 'Vivo Fibra 1 Giga', tag: 'LANÇAMENTO NACIONAL • FIBRA ÓPTICA',
+        title: 'VIVO FIBRA 1 GIGA + WI-FI 6',
+        desc: 'Velocidade simétrica para casas conectadas e escritórios de alta demanda, com contratação biométrica em 2 minutos.',
+        price: 'R$ 149,90/mês',
+        bg: 'radial-gradient(circle at 78% 35%, rgba(20,200,255,0.22) 0%, #041430 52%, #020B1C 100%)',
+        metrics: [['1.000 Mbps', 'Velocidade'], ['Wi-Fi 6', 'Roteador Incluso'], ['R$ 149,90', 'Valor Mensal']],
+        art: `<svg viewBox="0 0 420 340"><circle cx="230" cy="170" r="135" fill="none" stroke="rgba(20,200,255,0.22)" stroke-width="1.5"/><circle cx="230" cy="170" r="95" fill="none" stroke="rgba(255,212,38,0.25)" stroke-width="1.5" stroke-dasharray="6,6"/><path d="M40,250 Q180,60 390,140" fill="none" stroke="#14C8FF" stroke-width="3"/><path d="M40,280 Q210,120 400,190" fill="none" stroke="#FFD426" stroke-width="2" opacity="0.8"/><circle cx="230" cy="170" r="10" fill="#14C8FF"/></svg>`
+      },
+      {
+        num: '02', short: 'Starlink Via Satélite', tag: 'ÓRBITA BAIXA • COBERTURA 100% BRASIL',
+        title: 'STARLINK RESIDENCIAL & RURAL',
+        desc: 'Internet de baixa latência onde a fibra ainda não chega: fazendas, rodovias e áreas remotas com antena inteligente.',
+        price: 'R$ 184,00/mês',
+        bg: 'radial-gradient(circle at 78% 35%, rgba(20,200,255,0.28) 0%, #03112A 54%, #020B1C 100%)',
+        metrics: [['250 Mbps', 'Download'], ['35 ms', 'Baixa Latência'], ['100% BR', 'Cobertura']],
+        art: `<svg viewBox="0 0 420 340"><path d="M20,300 Q210,210 400,300" fill="rgba(20,200,255,0.1)" stroke="#14C8FF" stroke-width="1.8"/><g transform="translate(215,115) rotate(-18)"><rect x="-85" y="-12" width="58" height="24" fill="#0D3575" stroke="#14C8FF" stroke-width="1.6"/><rect x="27" y="-12" width="58" height="24" fill="#0D3575" stroke="#14C8FF" stroke-width="1.6"/><rect x="-20" y="-16" width="40" height="32" rx="4" fill="#E2E8F0"/></g><polygon points="215,138 150,258 280,258" fill="rgba(255,212,38,0.14)"/></svg>`
+      },
+      {
+        num: '03', short: 'Brisanet Fibra + 5G', tag: 'DESTAQUE REGIONAL • NORTE & NORDESTE',
+        title: 'BRISANET COMBO FIBRA + 5G',
+        desc: 'Combine banda larga residencial de alta estabilidade com chip móvel 5G regional em uma única contratação.',
+        price: 'R$ 99,90/mês',
+        bg: 'radial-gradient(circle at 78% 35%, rgba(255,212,38,0.18) 0%, #041430 52%, #020B1C 100%)',
+        metrics: [['500 Mbps', 'Fibra Óptica'], ['5G Regional', 'Chip Incluso'], ['R$ 99,90', 'Valor Mensal']],
+        art: `<svg viewBox="0 0 420 340"><path d="M210,75 L178,285 L242,285 Z" fill="none" stroke="#94A3B8" stroke-width="2"/><circle cx="210" cy="72" r="9" fill="#FFD426"/><path d="M162,48 A60,60 0 0,0 162,102 M258,48 A60,60 0 0,1 258,102" fill="none" stroke="#14C8FF" stroke-width="3" stroke-linecap="round"/><path d="M134,26 A92,92 0 0,0 134,124 M286,26 A92,92 0 0,1 286,124" fill="none" stroke="#FFD426" stroke-width="2.2" opacity="0.75" stroke-linecap="round"/></svg>`
+      },
+      {
+        num: '04', short: 'NuCel & MVNOs eSIM', tag: 'MÓVEL DIGITAL • SEM FIDELIDADE',
+        title: 'MVNOs DIGITAIS COM eSIM 5G',
+        desc: 'Ative NuCel, Inter Cel, Fluke ou Correios Celular em minutos usando a infraestrutura das maiores antenas do país.',
+        price: 'A partir de R$ 45/mês',
+        bg: 'radial-gradient(circle at 78% 35%, rgba(20,200,255,0.2) 0%, #05183A 54%, #020B1C 100%)',
+        metrics: [['100% eSIM', 'Ativação'], ['0 Meses', 'Fidelidade'], ['R$ 45,00', 'A Partir de']],
+        art: `<svg viewBox="0 0 420 340"><rect x="135" y="45" width="150" height="250" rx="22" fill="#06193B" stroke="#14C8FF" stroke-width="2"/><rect x="172" y="128" width="76" height="58" rx="8" fill="rgba(255,212,38,0.18)" stroke="#FFD426" stroke-width="2"/><text x="210" y="164" text-anchor="middle" fill="#FFD426" font-family="Space Grotesk" font-weight="700" font-size="18">eSIM</text></svg>`
+      }
+    ];
+
+    function renderCampaign(idx) {
+      const c = campaigns[idx];
+      document.getElementById('campanhas').style.background = c.bg;
+      document.getElementById('cTag').textContent = c.tag;
+      document.getElementById('cTitle').textContent = c.title;
+      document.getElementById('cDesc').textContent = c.desc;
+      document.getElementById('campArt').innerHTML = c.art;
+      document.getElementById('cMetrics').innerHTML = c.metrics.map(([v, l]) => `<div><strong>${v}</strong><span>${l}</span></div>`).join('');
+      document.getElementById('cBtn').onclick = () => openDrawer(c.title, c.price);
+      document.querySelectorAll('.camp-step').forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+
+    document.getElementById('campSwitcher').innerHTML = campaigns.map((c, i) => `
+      <button class="camp-step ${i === 0 ? 'active' : ''}" onclick="renderCampaign(${i})">
+        <small>CAMPANHA ${c.num}</small>
+        <strong>${c.short}</strong>
+      </button>
+    `).join('');
+    renderCampaign(0);
+
+    // ==================== 3. TODAS AS 24 OPERADORAS ====================
+    const operators = [
+      // Grandes Grupos Nacionais (4)
+      { name: 'Vivo (Telefônica Brasil)', cat: 'NACIONAL', tag: 'Grande Grupo', tech: 'Vivo Fibra + 5G', price: 'A partir de R$ 109,90', desc: 'Atuação nacional em banda larga por fibra óptica (Vivo Fibra) e rede móvel 5G.' },
+      { name: 'Claro', cat: 'NACIONAL', tag: 'Grande Grupo', tech: 'Fibra / Coaxial + 5G', price: 'A partir de R$ 99,90', desc: 'Atuação nacional via cabo coaxial/fibra (Claro net virtua) e telefonia móvel.' },
+      { name: 'TIM', cat: 'NACIONAL', tag: 'Grande Grupo', tech: '5G + TIM UltraFibra', price: 'A partir de R$ 99,90', desc: 'Cobertura nacional na rede móvel 5G e expansão acelerada em TIM UltraFibra.' },
+      { name: 'Oi (Oi Fibra / V.tal)', cat: 'NACIONAL', tag: 'Grande Grupo', tech: 'Fibra Óptica / B2B', price: 'A partir de R$ 99,90', desc: 'Focada em fibra óptica residencial (Oi Fibra / V.tal) e soluções corporativas (Oi Soluções).' },
+      // Operadoras Regionais / ISPs (10)
+      { name: 'Giga+ Fibra (Alloha)', cat: 'REGIONAL', tag: 'ISP Regional', tech: 'Fibra Óptica', price: 'A partir de R$ 89,90', desc: 'Grupo Alloha Fibra (Sumicity, Mob, VIP e outros) com atuação multirregional.' },
+      { name: 'Brisanet', cat: 'REGIONAL', tag: 'ISP Regional', tech: 'Fibra + 5G Regional', price: 'A partir de R$ 94,90', desc: 'Forte atuação no Nordeste e expansão própria em rede móvel 5G regional.' },
+      { name: 'Algar Telecom', cat: 'REGIONAL', tag: 'ISP Regional', tech: 'Fibra + B2B Nacional', price: 'A partir de R$ 99,90', desc: 'Forte no Triângulo Mineiro, interior de SP, Goiás, MS e atendimento corporativo nacional.' },
+      { name: 'Desktop', cat: 'REGIONAL', tag: 'ISP Regional', tech: 'Fibra Óptica', price: 'A partir de R$ 89,90', desc: 'Um dos maiores ISPs do Brasil, com liderança no interior e litoral de São Paulo.' },
+      { name: 'Vero Internet', cat: 'REGIONAL', tag: 'ISP Regional', tech: 'Fibra (+Americanet)', price: 'A partir de R$ 95,00', desc: 'Forte presença no Sul e Sudeste, consolidada após fusão com a Americanet.' },
+      { name: 'Unifique', cat: 'REGIONAL', tag: 'ISP Regional', tech: 'Fibra + 5G Sul', price: 'A partir de R$ 99,90', desc: 'Referência em qualidade de internet fixa e móvel em SC, PR e RS.' },
+      { name: 'Ligga Telecom', cat: 'REGIONAL', tag: 'ISP Regional', tech: 'Fibra + 5G Norte', price: 'A partir de R$ 99,90', desc: 'Antiga Copel Telecom, com forte base no Paraná e expansão na Região Norte.' },
+      { name: 'Brasil TecPar', cat: 'REGIONAL', tag: 'ISP Regional', tech: 'Ávato / Amigo Internet', price: 'A partir de R$ 89,90', desc: 'Grupo consolidado com atuação no Sul, Sudeste e Centro-Oeste.' },
+      { name: 'Cabo Telecom / Conexão', cat: 'REGIONAL', tag: 'ISP Regional', tech: 'Fibra Óptica', price: 'A partir de R$ 89,90', desc: 'Operadora regional consolidada em banda larga de ultravelocidade.' },
+      { name: 'Sky Fibra', cat: 'REGIONAL', tag: 'Rede Neutra', tech: 'Fibra + TV', price: 'A partir de R$ 99,90', desc: 'Além da TV via satélite, oferece banda larga fixa via rede neutra em todo o país.' },
+      // MVNOs (7)
+      { name: 'Correios Celular', cat: 'MVNO', tag: 'MVNO', tech: 'Móvel Pré / Controle', price: 'A partir de R$ 30,00', desc: 'Operadora virtual com cobertura nacional e atendimento integrado aos Correios.' },
+      { name: 'Nubank (NuCel)', cat: 'MVNO', tag: 'MVNO Digital', tech: 'eSIM 5G', price: 'A partir de R$ 45,00', desc: 'Telefonia móvel 100% digital integrada ao aplicativo Nubank sem fidelidade.' },
+      { name: 'Inter Cel', cat: 'MVNO', tag: 'MVNO Digital', tech: 'Móvel + Cashback', price: 'A partir de R$ 35,00', desc: 'Operadora virtual do Banco Inter integrada ao Super App com benefícios.' },
+      { name: 'Laricel', cat: 'MVNO', tag: 'MVNO', tech: 'Móvel Digital', price: 'A partir de R$ 39,90', desc: 'Planos móveis flexíveis com foco em experiência digital e cobertura nacional.' },
+      { name: 'Fluke', cat: 'MVNO', tag: 'MVNO Digital', tech: 'Pacote Sob Medida', price: 'A partir de R$ 34,90', desc: 'Operadora totalmente digital para montar pacotes personalizados de dados e voz.' },
+      { name: 'Veek', cat: 'MVNO', tag: 'MVNO Freemium', tech: 'Móvel Digital', price: 'Planos Flexíveis', desc: 'Modelo inovador de telefonia móvel com opções acessíveis gerenciadas no app.' },
+      { name: 'Americanas / Magalu Chip', cat: 'MVNO', tag: 'MVNO Varejo', tech: 'Móvel Varejo', price: 'A partir de R$ 30,00', desc: 'Operações móveis virtuais com vantagens exclusivas nas grandes redes varejistas.' },
+      // Satélite (3)
+      { name: 'Starlink (SpaceX)', cat: 'SATELITE', tag: 'Satélite LEO', tech: 'Órbita Baixa', price: 'R$ 184,00/mês', desc: 'Constelação de órbita baixa com alta velocidade e cobertura em áreas rurais e remotas.' },
+      { name: 'HughesNet', cat: 'SATELITE', tag: 'Satélite GEO', tech: 'Cobertura Rural', price: 'A partir de R$ 179,90', desc: 'Internet via satélite consolidada para residências e negócios fora da área urbana.' },
+      { name: 'Viasat', cat: 'SATELITE', tag: 'Satélite Alta Cap.', tech: 'Nacional / Rural', price: 'Sob consulta', desc: 'Banda larga satelital de alta capacidade para áreas remotas, escolas e empresas.' }
+    ];
+
+    let curCat = 'TODOS';
+    function renderOps() {
+      const q = document.getElementById('opSearch').value.toLowerCase().trim();
+      const filtered = operators.filter(o =>
+        (curCat === 'TODOS' || o.cat === curCat) &&
+        (!q || o.name.toLowerCase().includes(q) || o.tech.toLowerCase().includes(q) || o.desc.toLowerCase().includes(q))
+      );
+      document.getElementById('opGrid').innerHTML = filtered.map(o => `
+        <article class="op-card">
+          <div>
+            <div class="op-meta">
+              <span class="op-cat-pill ${o.cat === 'SATELITE' || o.cat === 'MVNO' ? 'gold' : ''}">${o.tag}</span>
+              <span style="color:var(--muted);">${o.tech}</span>
+            </div>
+            <h3>${o.name}</h3>
+            <p>${o.desc}</p>
+          </div>
+          <div class="op-foot">
+            <span class="op-price">${o.price}</span>
+            <button class="op-go" onclick="openDrawer('${o.name}', '${o.price}')">Contratar →</button>
+          </div>
+        </article>
+      `).join('') || '<p style="color:var(--muted);">Nenhuma operadora encontrada para essa busca.</p>';
+    }
+    renderOps();
+
+    document.getElementById('opTabs').addEventListener('click', e => {
+      if (!e.target.matches('.op-tab')) return;
+      document.querySelectorAll('.op-tab').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      curCat = e.target.dataset.cat;
+      renderOps();
+    });
+    document.getElementById('opSearch').addEventListener('input', renderOps);
+
+    // ==================== 4. CALCULADORA PIX ====================
+    function updatePixCalc(v) {
+      document.getElementById('pixQty').textContent = v;
+      document.getElementById('pixTotal').textContent = 'R$ ' + (v * 100).toLocaleString('pt-BR') + ',00';
+    }
+
+    // ==================== 5. NOTÍCIAS MAIS ATUAIS ====================
+    const news = [
+      {
+        tag: '5G & EXPANSÃO REGIONAL', date: 'NOVEMBRO 2026',
+        title: 'ISPs regionais e grandes operadoras aceleram 5G e fibra no interior do Brasil',
+        summary: 'Provedores como Brisanet, Ligga e Unifique ampliam ofertas combinadas de fibra óptica e rede móvel 5G com preços competitivos.',
+        full: 'O mercado brasileiro de conectividade vive uma nova onda de convergência. Além dos grandes grupos nacionais (Vivo, Claro e TIM), operadoras regionais consolidadas estão levando combos de fibra óptica acima de 500 Mega junto com chips 5G para capitais e municípios do interior, ampliando a concorrência e reduzindo custos para o consumidor final através de comparadores unificados como o Busca.net.',
+        svg: `<svg viewBox="0 0 400 200" preserveAspectRatio="none"><rect width="400" height="200" fill="#06193B"/><path d="M0,160 Q120,40 240,110 T400,45" fill="none" stroke="#14C8FF" stroke-width="3"/><path d="M0,180 Q150,80 280,145 T400,85" fill="none" stroke="#FFD426" stroke-width="2" opacity="0.75"/></svg>`
+      },
+      {
+        tag: 'MVNOs & eSIM DIGITAL', date: 'NOVEMBRO 2026',
+        title: 'NuCel, Inter Cel e Fluke transformam a telefonia móvel com ativação 100% digital',
+        summary: 'Operadoras móveis virtuais ganham tração utilizando antenas nacionais e oferecendo planos sem fidelidade via aplicativo.',
+        full: 'As Operadoras Móveis Virtuais (MVNOs) conquistam cada vez mais espaço entre consumidores que buscam simplicidade. Rodando sobre a infraestrutura consolidada da Vivo, Claro e TIM, marcas como NuCel, Inter Cel, Correios Celular e Fluke eliminam filas e contratos longos com ativação instantânea via eSIM.',
+        svg: `<svg viewBox="0 0 400 200" preserveAspectRatio="none"><rect width="400" height="200" fill="#081E47"/><circle cx="290" cy="80" r="72" fill="rgba(20,200,255,0.14)" stroke="#14C8FF" stroke-width="1.5"/><circle cx="290" cy="80" r="42" fill="rgba(255,212,38,0.16)" stroke="#FFD426" stroke-width="1.5"/></svg>`
+      },
+      {
+        tag: 'INTERNET VIA SATÉLITE', date: 'NOVEMBRO 2026',
+        title: 'Starlink, HughesNet e Viasat conectam propriedades rurais e regiões remotas',
+        summary: 'Banda larga satelital de órbita baixa e alta capacidade impulsiona o agronegócio, escolas e operações corporativas distantes.',
+        full: 'Onde o cabeamento de fibra óptica ainda enfrenta barreiras geográficas, a conectividade via satélite tornou-se indispensável. Soluções como Starlink (órbita baixa), HughesNet e Viasat permitem telemedicina, automação agrícola e acesso estável à internet em 100% do território nacional.',
+        svg: `<svg viewBox="0 0 400 200" preserveAspectRatio="none"><rect width="400" height="200" fill="#04122B"/><path d="M0,185 Q200,120 400,185" fill="rgba(20,200,255,0.15)" stroke="#14C8FF" stroke-width="1.6"/><polygon points="210,58 155,155 265,155" fill="rgba(255,212,38,0.14)"/><rect x="172" y="46" width="76" height="14" rx="3" fill="#FFD426"/></svg>`
+      }
+    ];
+
+    document.getElementById('newsGrid').innerHTML = news.map((n, i) => `
+      <article class="news-card" onclick="openNews(${i})">
+        <div class="news-art">${n.svg}<span class="news-tag">${n.tag}</span></div>
+        <div class="news-body">
+          <div>
+            <div class="news-date">${n.date}</div>
+            <h3>${n.title}</h3>
+            <p>${n.summary}</p>
+          </div>
+          <span class="news-read">Ler matéria completa →</span>
+        </div>
+      </article>
+    `).join('');
+
+    function openNews(i) {
+      const n = news[i];
+      document.getElementById('mTag').textContent = `${n.tag} • ${n.date}`;
+      document.getElementById('mTitle').textContent = n.title;
+      document.getElementById('mBody').textContent = n.full;
+      document.getElementById('newsModal').classList.add('open');
+    }
+
+    // ==================== GAVETA DE CONTRATAÇÃO ====================
+    function openDrawer(title, price) {
+      document.getElementById('dTitle').textContent = title;
+      document.getElementById('dPrice').textContent = price;
+      document.getElementById('dResult').style.display = 'none';
+      document.getElementById('drawerBg').classList.add('open');
+    }
+    function closeDrawer() { document.getElementById('drawerBg').classList.remove('open'); }
+    function checkCpf(val) {
+      const hit = val.replace(/\D/g, '') === '11122233344';
+      document.getElementById('dCpfMsg').style.display = hit ? 'block' : 'none';
+      if (hit) {
+        document.getElementById('dNome').value = 'Carlos Mendes';
+        document.getElementById('dTel').value = '(63) 98400-1122';
+        document.getElementById('dEnd').value = 'Quadra 104 Sul, Av. LO-03 — Palmas - TO';
+      }
+    }
+    function markBio(el) {
+      el.classList.toggle('done');
+      if (el.classList.contains('done')) el.innerHTML = '✓<br/>Capturado';
+    }
+    function finishHire() {
+      const res = document.getElementById('dResult');
+      res.style.display = 'block';
+      res.innerHTML = '✅ <strong>Protocolo BN-2026-' + Math.floor(4810 + Math.random()*500) + ' gerado!</strong> Documentos enviados com segurança (LGPD) para a Mesa de Balcão.';
+    }
+  </script>
+</body>
+</html>

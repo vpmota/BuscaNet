@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5.3. Diagrama de Classes UML 2.5 — SISTEMA BUSCA.NET</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+      background: #0F172A;
+      color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .toolbar {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(30, 41, 59, 0.96);
+      border: 1px solid #334155;
+      padding: 12px 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .toolbar span { font-size: 13.5px; margin-right: 8px; color: #CBD5E1; }
+    .btn {
+      border: none;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-png { background: #3B82F6; color: #FFFFFF; }
+    .btn-svg { background: #10B981; color: #FFFFFF; }
+    .btn-pdf { background: #F59E0B; color: #0F172A; }
+
+    .stage {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    svg#classDiagram {
+      width: 1440px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @page { size: A4 landscape; margin: 5mm; }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar { display: none !important; }
+      .stage { box-shadow: none; padding: 0; border-radius: 0; }
+      svg#classDiagram { width: 100%; height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span><strong>UML 2.5 • Ultra-HD</strong> — 5.3. Diagrama de Classes (SISTEMA BUSCA.NET)</span>
+    <button class="btn btn-png" onclick="downloadPNG()">🖼️ Baixar PNG Ultra-HD (3680×2760)</button>
+    <button class="btn btn-svg" onclick="downloadSVG()">⬇️ Baixar SVG (Vetor Puro)</button>
+    <button class="btn btn-pdf" onclick="window.print()">🖨️ Salvar em PDF</button>
+  </div>
+
+  <div class="stage">
+    <svg id="classDiagram" xmlns="http://www.w3.org/2000/svg" width="1840" height="1380" viewBox="0 0 1840 1380">
+      <style>
+        text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
+        .doc-title { font-size: 22px; font-weight: 800; fill: #0F172A; }
+        .doc-sub { font-size: 13px; font-weight: 500; fill: #64748B; }
+        .cls-stereo { font-size: 10px; font-weight: 600; fill: rgba(255,255,255,0.88); }
+        .cls-name { font-size: 13.5px; font-weight: 800; fill: #FFFFFF; }
+        .attr { font-size: 11px; font-weight: 500; fill: #1E293B; }
+        .t { font-weight: 700; fill: #1D4ED8; }
+        .meth { font-size: 10.6px; font-weight: 600; fill: #0F172A; }
+        .enum-val { font-size: 11px; font-weight: 700; fill: #334155; font-family: Consolas, 'Courier New', monospace; }
+        .rel-lbl { font-size: 10.5px; font-weight: 700; fill: #334155; }
+        .mult { font-size: 10.5px; font-weight: 800; fill: #0F172A; }
+        .leg-title { font-size: 12px; font-weight: 800; fill: #0F172A; }
+        .leg-txt { font-size: 11px; font-weight: 600; fill: #334155; }
+      </style>
+
+      <defs>
+        <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="0.9" fill="#CBD5E1" opacity="0.5"/>
+        </pattern>
+        <filter id="clsShadow" x="-4%" y="-5%" width="108%" height="114%">
+          <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.09"/>
+        </filter>
+        <marker id="umlArrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+          <path d="M1.5,1.5 L10.5,6 L1.5,10.5" fill="none" stroke="#334155" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="umlDepArrow" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+          <path d="M1.5,1.5 L10.5,6 L1.5,10.5" fill="none" stroke="#2563EB" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <marker id="compDiamond" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="13" markerHeight="10" orient="auto">
+          <polygon points="1,6 8,1.5 15,6 8,10.5" fill="#0F172A" stroke="#0F172A" stroke-width="1"/>
+        </marker>
+      </defs>
+
+      <!-- Fundo Branco + Grade -->
+      <rect width="1840" height="1380" fill="#FFFFFF"/>
+      <rect width="1840" height="1380" fill="url(#dotGrid)"/>
+
+      <!-- ==================== CABEÇALHO ==================== -->
+      <rect x="40" y="18" width="6" height="44" rx="3" fill="#2563EB"/>
+      <text x="58" y="38" class="doc-title">5.3. DIAGRAMA DE CLASSES — SISTEMA BUSCA.NET (MODELO DE DOMÍNIO)</text>
+      <text x="58" y="58" class="doc-sub">9 Entidades Centrais • 4 Enumerações • 13 Relacionamentos com Multiplicidades e Navegabilidade • Padrão UML 2.5</text>
+      <rect x="1608" y="24" width="192" height="32" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4"/>
+      <text x="1704" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">Padrão UML 2.5 Oficial</text>
+
+      <!-- ==================== 13 RELACIONAMENTOS (0 CRUZAMENTOS) ==================== -->
+      <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <!-- 1. Usuario "1" *-- "1..*" UsuarioPerfil : possui -->
+        <line x1="430" y1="156" x2="305" y2="156" stroke="#0F172A" stroke-width="2" marker-start="url(#compDiamond)"/>
+        <text x="412" y="146" text-anchor="end" class="mult">1</text>
+        <text x="312" y="146" class="mult">1..*</text>
+        <rect x="344" y="162" width="48" height="16" rx="4" fill="#FFFFFF"/>
+        <text x="368" y="174" text-anchor="middle" class="rel-lbl">possui</text>
+
+        <!-- 2. Usuario "1" <.. DadosIndicador : estende_dados_se_indicador -->
+        <line x1="330" y1="310" x2="428" y2="310" stroke="#2563EB" stroke-width="1.9" stroke-dasharray="6,4" marker-end="url(#umlDepArrow)"/>
+        <text x="412" y="300" text-anchor="end" class="mult" fill="#1D4ED8">1</text>
+        <rect x="336" y="316" width="88" height="28" rx="4" fill="#EFF6FF"/>
+        <text x="380" y="328" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1D4ED8">estende_dados_</text>
+        <text x="380" y="340" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1D4ED8">se_indicador</text>
+
+        <!-- 3. Operadora "1" *-- "1..*" PlanoInternet : oferece -->
+        <line x1="1220" y1="240" x2="1220" y2="296" stroke="#0F172A" stroke-width="2" marker-start="url(#compDiamond)"/>
+        <text x="1232" y="258" class="mult">1</text>
+        <text x="1232" y="288" class="mult">1..*</text>
+        <rect x="1152" y="260" width="58" height="16" rx="4" fill="#FFFFFF"/>
+        <text x="1181" y="272" text-anchor="middle" class="rel-lbl">oferece</text>
+
+        <!-- 4. Operadora "1" *-- "0..*" CampanhaBanner : patrocina -->
+        <line x1="1360" y1="176" x2="1460" y2="176" stroke="#0F172A" stroke-width="2" marker-start="url(#compDiamond)"/>
+        <text x="1380" y="166" class="mult">1</text>
+        <text x="1452" y="166" text-anchor="end" class="mult">0..*</text>
+        <rect x="1378" y="182" width="64" height="16" rx="4" fill="#FFFFFF"/>
+        <text x="1410" y="194" text-anchor="middle" class="rel-lbl">patrocina</text>
+
+        <!-- 5. PlanoInternet "1" <-- "0..*" CampanhaBanner : destaca_opcionalmente -->
+        <line x1="1460" y1="346" x2="1362" y2="346" stroke="#334155" stroke-width="1.9" marker-end="url(#umlArrow)"/>
+        <text x="1376" y="336" class="mult">1</text>
+        <text x="1452" y="336" text-anchor="end" class="mult">0..*</text>
+        <rect x="1366" y="352" width="88" height="28" rx="4" fill="#FFFFFF"/>
+        <text x="1410" y="364" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">destaca_</text>
+        <text x="1410" y="376" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">opcionalmente</text>
+
+        <!-- 6. Usuario "1" <-- "0..*" PedidoInstalacao : cliente_solicitante -->
+        <path d="M 1140,570 L 1140,502 L 700,502 L 700,352" stroke="#334155" stroke-width="1.9" marker-end="url(#umlArrow)"/>
+        <text x="708" y="372" class="mult">1</text>
+        <text x="1116" y="562" class="mult">0..*</text>
+        <rect x="852" y="492" width="124" height="18" rx="4" fill="#FFFFFF"/>
+        <text x="914" y="505" text-anchor="middle" class="rel-lbl">cliente_solicitante</text>
+
+        <!-- 7. Usuario "0..1" <-- "0..*" PedidoInstalacao : indicador_responsavel -->
+        <path d="M 1185,570 L 1185,536 L 738,536 L 738,352" stroke="#334155" stroke-width="1.9" marker-end="url(#umlArrow)"/>
+        <text x="746" y="372" class="mult">0..1</text>
+        <text x="1192" y="562" class="mult">0..*</text>
+        <rect x="844" y="526" width="142" height="18" rx="4" fill="#FFFFFF"/>
+        <text x="915" y="539" text-anchor="middle" class="rel-lbl">indicador_responsavel</text>
+
+        <!-- 8. PlanoInternet "1" <-- "0..*" PedidoInstalacao : plano_escolhido -->
+        <line x1="1275" y1="570" x2="1275" y2="476" stroke="#334155" stroke-width="1.9" marker-end="url(#umlArrow)"/>
+        <text x="1285" y="494" class="mult">1</text>
+        <text x="1285" y="560" class="mult">0..*</text>
+        <rect x="1284" y="514" width="96" height="18" rx="4" fill="#FFFFFF"/>
+        <text x="1332" y="527" text-anchor="middle" class="rel-lbl">plano_escolhido</text>
+
+        <!-- 9. PedidoInstalacao "1" *-- "1" DocumentacaoBiometria : documentacao_cadastrada -->
+        <line x1="1110" y1="705" x2="950" y2="705" stroke="#0F172A" stroke-width="2" marker-start="url(#compDiamond)"/>
+        <text x="1088" y="695" class="mult">1</text>
+        <text x="958" y="695" class="mult">1</text>
+        <rect x="962" y="711" width="136" height="18" rx="4" fill="#FFFFFF"/>
+        <text x="1030" y="724" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0F172A">documentacao_cadastrada</text>
+
+        <!-- 10. Usuario "0..1" <-- DocumentacaoBiometria : analisado_por_balcao -->
+        <line x1="635" y1="570" x2="635" y2="352" stroke="#334155" stroke-width="1.9" marker-end="url(#umlArrow)"/>
+        <text x="643" y="372" class="mult">0..1</text>
+        <rect x="562" y="446" width="136" height="18" rx="4" fill="#FFFFFF"/>
+        <text x="630" y="459" text-anchor="middle" class="rel-lbl">analisado_por_balcao</text>
+
+        <!-- 11. PedidoInstalacao "1" -- "0..1" SolicitacaoBonusPix : gera_quando_instalado -->
+        <line x1="450" y1="878" x2="1110" y2="878" stroke="#0F172A" stroke-width="2"/>
+        <text x="460" y="868" class="mult">0..1</text>
+        <text x="1096" y="868" text-anchor="end" class="mult">1</text>
+        <rect x="698" y="868" width="164" height="19" rx="4" fill="#FFFFFF"/>
+        <text x="780" y="881" text-anchor="middle" class="rel-lbl">gera_quando_instalado</text>
+
+        <!-- 12. Usuario "1" <-- "0..*" SolicitacaoBonusPix : favorecido_indicador -->
+        <path d="M 355,570 L 355,456 L 472,456 L 472,352" stroke="#334155" stroke-width="1.9" marker-end="url(#umlArrow)"/>
+        <text x="456" y="372" class="mult">1</text>
+        <text x="330" y="560" class="mult">0..*</text>
+        <rect x="338" y="446" width="124" height="18" rx="4" fill="#FFFFFF"/>
+        <text x="400" y="459" text-anchor="middle" class="rel-lbl">favorecido_indicador</text>
+
+        <!-- 13. Usuario "0..1" <-- SolicitacaoBonusPix : liquidado_por_financeiro -->
+        <path d="M 412,570 L 412,500 L 528,500 L 528,352" stroke="#334155" stroke-width="1.9" marker-end="url(#umlArrow)"/>
+        <text x="536" y="372" class="mult">0..1</text>
+        <rect x="380" y="490" width="138" height="18" rx="4" fill="#FFFFFF"/>
+        <text x="449" y="503" text-anchor="middle" class="rel-lbl">liquidado_por_financeiro</text>
+      </g>
+
+      <!-- ==================== 9 CLASSES CENTRAIS ==================== -->
+
+      <!-- 1. UsuarioPerfil -->
+      <g filter="url(#clsShadow)">
+        <rect x="40" y="100" width="265" height="110" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8"/>
+        <path d="M40,108 Q40,100 48,100 L297,100 Q305,100 305,108 L305,138 L40,138 Z" fill="#1E3A8A"/>
+        <text x="172" y="124" text-anchor="middle" class="cls-name">UsuarioPerfil</text>
+        <text x="54" y="159" class="attr">+ <tspan class="t">UUID</tspan> id</text>
+        <text x="54" y="177" class="attr">+ <tspan class="t">UUID</tspan> usuarioId</text>
+        <text x="54" y="195" class="attr">+ <tspan class="t">PerfilTipo</tspan> perfil</text>
+      </g>
+
+      <!-- 2. DadosIndicador -->
+      <g filter="url(#clsShadow)">
+        <rect x="40" y="240" width="290" height="172" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8"/>
+        <path d="M40,248 Q40,240 48,240 L322,240 Q330,240 330,248 L330,278 L40,278 Z" fill="#B45309"/>
+        <text x="185" y="264" text-anchor="middle" class="cls-name">DadosIndicador</text>
+        <text x="54" y="298" class="attr">+ <tspan class="t">UUID</tspan> id</text>
+        <text x="54" y="315" class="attr">+ <tspan class="t">UUID</tspan> usuarioId</text>
+        <text x="54" y="332" class="attr">+ <tspan class="t">TipoChavePix</tspan> tipoChavePix</text>
+        <text x="54" y="349" class="attr">+ <tspan class="t">String</tspan> chavePix</text>
+        <text x="54" y="366" class="attr">+ <tspan class="t">DateTime</tspan> dataAtualizacao</text>
+        <line x1="40" y1="378" x2="330" y2="378" stroke="#E2E8F0" stroke-width="1.4"/>
+        <text x="52" y="398" class="meth">+ atualizarChavePix(tipo, chave)</text>
+      </g>
+
+      <!-- 3. Usuario -->
+      <g filter="url(#clsShadow)">
+        <rect x="430" y="100" width="330" height="250" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+        <path d="M430,108 Q430,100 438,100 L752,100 Q760,100 760,108 L760,142 L430,142 Z" fill="#0F172A"/>
+        <text x="595" y="116" text-anchor="middle" class="cls-stereo">«entity • núcleo de identidade»</text>
+        <text x="595" y="133" text-anchor="middle" class="cls-name">Usuario</text>
+        <text x="444" y="161" class="attr">+ <tspan class="t">UUID</tspan> id</text>
+        <text x="444" y="178" class="attr">+ <tspan class="t">String</tspan> cpf</text>
+        <text x="444" y="195" class="attr">+ <tspan class="t">String</tspan> nomeCompleto</text>
+        <text x="444" y="212" class="attr">+ <tspan class="t">String</tspan> email</text>
+        <text x="444" y="229" class="attr">+ <tspan class="t">String</tspan> telefone</text>
+        <text x="444" y="246" class="attr">+ <tspan class="t">String</tspan> senhaHash</text>
+        <text x="444" y="263" class="attr">+ <tspan class="t">Boolean</tspan> ativo</text>
+        <text x="444" y="280" class="attr">+ <tspan class="t">DateTime</tspan> dataCadastro</text>
+        <line x1="430" y1="292" x2="760" y2="292" stroke="#CBD5E1" stroke-width="1.4"/>
+        <text x="444" y="313" class="meth">+ adicionarPerfil(perfil: PerfilTipo)</text>
+        <text x="444" y="332" class="meth">+ possuiPerfil(perfil: PerfilTipo): Boolean</text>
+      </g>
+
+      <!-- 4. Operadora -->
+      <g filter="url(#clsShadow)">
+        <rect x="1080" y="96" width="280" height="144" rx="8" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.8"/>
+        <path d="M1080,104 Q1080,96 1088,96 L1352,96 Q1360,96 1360,104 L1360,134 L1080,134 Z" fill="#6D28D9"/>
+        <text x="1220" y="120" text-anchor="middle" class="cls-name">Operadora</text>
+        <text x="1094" y="154" class="attr">+ <tspan class="t">UUID</tspan> id</text>
+        <text x="1094" y="171" class="attr">+ <tspan class="t">String</tspan> nome</text>
+        <text x="1094" y="188" class="attr">+ <tspan class="t">String</tspan> logoUrl</text>
+        <text x="1094" y="205" class="attr">+ <tspan class="t">Boolean</tspan> ativo</text>
+        <text x="1094" y="222" class="attr">+ <tspan class="t">DateTime</tspan> dataCriacao</text>
+      </g>
+
+      <!-- 5. PlanoInternet -->
+      <g filter="url(#clsShadow)">
+        <rect x="1080" y="296" width="280" height="178" rx="8" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.8"/>
+        <path d="M1080,304 Q1080,296 1088,296 L1352,296 Q1360,296 1360,304 L1360,334 L1080,334 Z" fill="#6D28D9"/>
+        <text x="1220" y="320" text-anchor="middle" class="cls-name">PlanoInternet</text>
+        <text x="1094" y="354" class="attr">+ <tspan class="t">UUID</tspan> id</text>
+        <text x="1094" y="371" class="attr">+ <tspan class="t">UUID</tspan> operadoraId</text>
+        <text x="1094" y="388" class="attr">+ <tspan class="t">String</tspan> nomePlano</text>
+        <text x="1094" y="405" class="attr">+ <tspan class="t">Int</tspan> velocidadeMbps</text>
+        <text x="1094" y="422" class="attr">+ <tspan class="t">Decimal</tspan> valorMensal</text>
+        <text x="1094" y="439" class="attr">+ <tspan class="t">String</tspan> descricao</text>
+        <text x="1094" y="456" class="attr">+ <tspan class="t">Boolean</tspan> ativo</text>
+      </g>
+
+      <!-- 6. CampanhaBanner -->
+      <g filter="url(#clsShadow)">
+        <rect x="1460" y="126" width="340" height="266" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+        <path d="M1460,134 Q1460,126 1468,126 L1792,126 Q1800,126 1800,134 L1800,164 L1460,164 Z" fill="#7C3AED"/>
+        <text x="1630" y="150" text-anchor="middle" class="cls-name">CampanhaBanner</text>
+        <text x="1474" y="184" class="attr">+ <tspan class="t">UUID</tspan> id</text>
+        <text x="1474" y="201" class="attr">+ <tspan class="t">UUID</tspan> operadoraId</text>
+        <text x="1474" y="218" class="attr">+ <tspan class="t">String</tspan> titulo</text>
+        <text x="1474" y="235" class="attr">+ <tspan class="t">String</tspan> urlImagemDesktop</text>
+        <text x="1474" y="252" class="attr">+ <tspan class="t">String</tspan> urlImagemMobile</text>
+        <text x="1474" y="269" class="attr">+ <tspan class="t">String</tspan> urlDestino</text>
+        <text x="1474" y="286" class="attr">+ <tspan class="t">DateTime</tspan> dataInicio</text>
+        <text x="1474" y="303" class="attr">+ <tspan class="t">DateTime</tspan> dataFim</text>
+        <text x="1474" y="320" class="attr">+ <tspan class="t">Int</tspan> ordemExibicao</text>
+        <text x="1474" y="337" class="attr">+ <tspan class="t">Boolean</tspan> ativo</text>
+        <line x1="1460" y1="350" x2="1800" y2="350" stroke="#E2E8F0" stroke-width="1.4"/>
+        <text x="1474" y="374" class="meth">+ isVigente(): Boolean</text>
+      </g>
+
+      <!-- 7. SolicitacaoBonusPix -->
+      <g filter="url(#clsShadow)">
+        <rect x="40" y="570" width="410" height="334" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="2"/>
+        <path d="M40,578 Q40,570 48,570 L442,570 Q450,570 450,578 L450,612 L40,612 Z" fill="#047857"/>
+        <text x="245" y="586" text-anchor="middle" class="cls-stereo">«entity • bonificação e financeiro»</text>
+        <text x="245" y="603" text-anchor="middle" class="cls-name">SolicitacaoBonusPix</text>
+        <text x="54" y="631" class="attr">+ <tspan class="t">UUID</tspan> id</text>
+        <text x="54" y="648" class="attr">+ <tspan class="t">UUID</tspan> pedidoId</text>
+        <text x="54" y="665" class="attr">+ <tspan class="t">UUID</tspan> indicadorId</text>
+        <text x="54" y="682" class="attr">+ <tspan class="t">Decimal</tspan> valorBonus</text>
+        <text x="54" y="699" class="attr">+ <tspan class="t">String</tspan> chavePixUtilizada</text>
+        <text x="54" y="716" class="attr">+ <tspan class="t">TipoChavePix</tspan> tipoChaveUtilizada</text>
+        <text x="54" y="733" class="attr">+ <tspan class="t">DateTime</tspan> dataSolicitacao</text>
+        <text x="54" y="750" class="attr">+ <tspan class="t">String</tspan> codigoAutenticacaoBancaria</text>
+        <text x="54" y="767" class="attr">+ <tspan class="t">String</tspan> urlComprovantePix</text>
+        <text x="54" y="784" class="attr">+ <tspan class="t">UUID</tspan> liquidadoPorUsuarioId</text>
+        <text x="54" y="801" class="attr">+ <tspan class="t">DateTime</tspan> dataLiquidacao</text>
+        <text x="54" y="818" class="attr">+ <tspan class="t">Boolean</tspan> liquidado</text>
+        <line x1="40" y1="833" x2="450" y2="833" stroke="#CBD5E1" stroke-width="1.4"/>
+        <text x="54" y="855" class="meth">+ baixarPagamento(financeiroId: UUID,</text>
+        <text x="68" y="872" class="meth">comprovanteUrl: String, codAutenticacao: String)</text>
+      </g>
+
+      <!-- 8. DocumentacaoBiometria -->
+      <g filter="url(#clsShadow)">
+        <rect x="560" y="570" width="390" height="266" rx="8" fill="#FFFFFF" stroke="#C2410C" stroke-width="2"/>
+        <path d="M560,578 Q560,570 568,570 L942,570 Q950,570 950,578 L950,612 L560,612 Z" fill="#C2410C"/>
+        <text x="755" y="586" text-anchor="middle" class="cls-stereo">«entity • triagem e KYC»</text>
+        <text x="755" y="603" text-anchor="middle" class="cls-name">DocumentacaoBiometria</text>
+        <text x="574" y="631" class="attr">+ <tspan class="t">UUID</tspan> id</text>
+        <text x="574" y="648" class="attr">+ <tspan class="t">UUID</tspan> pedidoId</text>
+        <text x="574" y="665" class="attr">+ <tspan class="t">String</tspan> urlFotoFrenteDoc</text>
+        <text x="574" y="682" class="attr">+ <tspan class="t">String</tspan> urlFotoVersoDoc</text>
+        <text x="574" y="699" class="attr">+ <tspan class="t">String</tspan> urlSelfieBiometria</text>
+        <text x="574" y="716" class="attr">+ <tspan class="t">StatusValidacaoDoc</tspan> statusValidacao</text>
+        <text x="574" y="733" class="attr">+ <tspan class="t">String</tspan> motivoRejeicao</text>
+        <text x="574" y="750" class="attr">+ <tspan class="t">UUID</tspan> analisadoPorUsuarioId</text>
+        <text x="574" y="767" class="attr">+ <tspan class="t">DateTime</tspan> dataAnalise</text>
+        <line x1="560" y1="780" x2="950" y2="780" stroke="#CBD5E1" stroke-width="1.4"/>
+        <text x="574" y="801" class="meth">+ aprovar(atendenteId: UUID)</text>
+        <text x="574" y="819" class="meth">+ reprovar(atendenteId: UUID, motivo: String)</text>
+      </g>
+
+      <!-- 9. PedidoInstalacao -->
+      <g filter="url(#clsShadow)">
+        <rect x="1110" y="570" width="390" height="388" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2"/>
+        <path d="M1110,578 Q1110,570 1118,570 L1492,570 Q1500,570 1500,578 L1500,612 L1110,612 Z" fill="#1D4ED8"/>
+        <text x="1305" y="586" text-anchor="middle" class="cls-stereo">«entity • núcleo transacional»</text>
+        <text x="1305" y="603" text-anchor="middle" class="cls-name">PedidoInstalacao</text>
+        <text x="1124" y="631" class="attr">+ <tspan class="t">UUID</tspan> id</text>
+        <text x="1124" y="648" class="attr">+ <tspan class="t">String</tspan> codigoProtocoloBuscaNet</text>
+        <text x="1124" y="665" class="attr">+ <tspan class="t">UUID</tspan> clienteId</text>
+        <text x="1124" y="682" class="attr">+ <tspan class="t">UUID</tspan> indicadorId</text>
+        <text x="1124" y="699" class="attr">+ <tspan class="t">UUID</tspan> planoId</text>
+        <text x="1124" y="716" class="attr">+ <tspan class="t">StatusPedido</tspan> status</text>
+        <text x="1124" y="733" class="attr">+ <tspan class="t">String</tspan> protocoloOperadora</text>
+        <text x="1124" y="750" class="attr">+ <tspan class="t">DateTime</tspan> dataSolicitacao</text>
+        <text x="1124" y="767" class="attr">+ <tspan class="t">DateTime</tspan> dataAprovacaoBalcao</text>
+        <text x="1124" y="784" class="attr">+ <tspan class="t">DateTime</tspan> dataConfirmacaoInstalacao</text>
+        <text x="1124" y="801" class="attr">+ <tspan class="t">String</tspan> logradouro  |  + <tspan class="t">String</tspan> numero</text>
+        <text x="1124" y="818" class="attr">+ <tspan class="t">String</tspan> complemento  |  + <tspan class="t">String</tspan> bairro</text>
+        <text x="1124" y="835" class="attr">+ <tspan class="t">String</tspan> cidade  |  + <tspan class="t">String</tspan> uf  |  + <tspan class="t">String</tspan> cep</text>
+        <line x1="1110" y1="912" x2="1500" y2="912" stroke="#CBD5E1" stroke-width="1.4"/>
+        <text x="1124" y="870" class="attr" fill="#64748B" font-style="italic">/* Endereço completo de instalação vinculado ao pedido */</text>
+        <text x="1124" y="938" class="meth">+ atualizarStatus(novoStatus: StatusPedido)</text>
+      </g>
+
+      <!-- ==================== PAINEL DAS 4 ENUMERAÇÕES ==================== -->
+      <rect x="40" y="990" width="1760" height="256" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+      <path d="M40,1002 Q40,990 52,990 L1788,990 Q1800,990 1800,1002 L1800,1026 L40,1026 Z" fill="#334155"/>
+      <text x="60" y="1013" font-size="12" font-weight="800" fill="#FFFFFF" letter-spacing="0.8">ENUMERAÇÕES DO DOMÍNIO («enumeration»)</text>
+
+      <!-- Enum 1: PerfilTipo -->
+      <g filter="url(#clsShadow)">
+        <rect x="60" y="1042" width="380" height="186" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.6"/>
+        <path d="M60,1050 Q60,1042 68,1042 L432,1042 Q440,1042 440,1050 L440,1084 L60,1084 Z" fill="#475569"/>
+        <text x="250" y="1058" text-anchor="middle" class="cls-stereo">«enumeration»</text>
+        <text x="250" y="1075" text-anchor="middle" class="cls-name">PerfilTipo</text>
+        <text x="80" y="1109" class="enum-val">• CLIENTE</text>
+        <text x="80" y="1131" class="enum-val">• INDICADOR</text>
+        <text x="80" y="1153" class="enum-val">• BALCAO</text>
+        <text x="80" y="1175" class="enum-val">• FINANCEIRO</text>
+        <text x="80" y="1197" class="enum-val">• ADMIN</text>
+      </g>
+
+      <!-- Enum 2: StatusPedido (2 colunas internas para 8 valores) -->
+      <g filter="url(#clsShadow)">
+        <rect x="466" y="1042" width="528" height="186" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+        <path d="M466,1050 Q466,1042 474,1042 L986,1042 Q994,1042 994,1050 L994,1084 L466,1084 Z" fill="#1D4ED8"/>
+        <text x="730" y="1058" text-anchor="middle" class="cls-stereo">«enumeration»</text>
+        <text x="730" y="1075" text-anchor="middle" class="cls-name">StatusPedido</text>
+        <text x="484" y="1114" class="enum-val">• PENDENTE_ANALISE</text>
+        <text x="484" y="1140" class="enum-val">• DOCUMENTOS_REPROVADOS</text>
+        <text x="484" y="1166" class="enum-val">• APROVADO_BALCAO</text>
+        <text x="484" y="1192" class="enum-val">• ENVIADO_OPERADORA</text>
+        <text x="742" y="1114" class="enum-val">• AGUARDANDO_INSTALACAO</text>
+        <text x="742" y="1140" class="enum-val">• INSTALACAO_CONFIRMADA</text>
+        <text x="742" y="1166" class="enum-val">• BONUS_SOLICITADO</text>
+        <text x="742" y="1192" class="enum-val">• PAGO_CONCLUIDO</text>
+      </g>
+
+      <!-- Enum 3: TipoChavePix -->
+      <g filter="url(#clsShadow)">
+        <rect x="1020" y="1042" width="366" height="186" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="1.6"/>
+        <path d="M1020,1050 Q1020,1042 1028,1042 L1378,1042 Q1386,1042 1386,1050 L1386,1084 L1020,1084 Z" fill="#047857"/>
+        <text x="1203" y="1058" text-anchor="middle" class="cls-stereo">«enumeration»</text>
+        <text x="1203" y="1075" text-anchor="middle" class="cls-name">TipoChavePix</text>
+        <text x="1040" y="1114" class="enum-val">• CPF</text>
+        <text x="1040" y="1140" class="enum-val">• EMAIL</text>
+        <text x="1040" y="1166" class="enum-val">• TELEFONE</text>
+        <text x="1040" y="1192" class="enum-val">• CHAVE_ALEATORIA</text>
+      </g>
+
+      <!-- Enum 4: StatusValidacaoDoc -->
+      <g filter="url(#clsShadow)">
+        <rect x="1412" y="1042" width="368" height="186" rx="8" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.6"/>
+        <path d="M1412,1050 Q1412,1042 1420,1042 L1772,1042 Q1780,1042 1780,1050 L1780,1084 L1412,1084 Z" fill="#C2410C"/>
+        <text x="1596" y="1058" text-anchor="middle" class="cls-stereo">«enumeration»</text>
+        <text x="1596" y="1075" text-anchor="middle" class="cls-name">StatusValidacaoDoc</text>
+        <text x="1432" y="1122" class="enum-val">• PENDENTE</text>
+        <text x="1432" y="1152" class="enum-val">• APROVADO</text>
+        <text x="1432" y="1182" class="enum-val">• REJEITADO</text>
+      </g>
+
+      <!-- ==================== LEGENDA UML 2.5 ==================== -->
+      <rect x="40" y="1266" width="1760" height="86" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="64" y="1290" class="leg-title">LEGENDA — RELACIONAMENTOS E MULTIPLICIDADES (UML 2.5)</text>
+
+      <line x1="64" y1="1322" x2="128" y2="1322" stroke="#0F172A" stroke-width="2.2" marker-start="url(#compDiamond)"/>
+      <text x="138" y="1326" class="leg-txt">Composição (*--) — Parte pertence ao Todo</text>
+
+      <line x1="458" y1="1322" x2="520" y2="1322" stroke="#334155" stroke-width="2" marker-end="url(#umlArrow)"/>
+      <text x="530" y="1326" class="leg-txt">Associação Direcionada (-->)</text>
+
+      <line x1="766" y1="1322" x2="824" y2="1322" stroke="#0F172A" stroke-width="2"/>
+      <text x="834" y="1326" class="leg-txt">Associação Bidirecional (--)</text>
+
+      <line x1="1062" y1="1322" x2="1124" y2="1322" stroke="#2563EB" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#umlDepArrow)"/>
+      <text x="1134" y="1326" class="leg-txt" fill="#1D4ED8">Dependência / Extensão (..>)</text>
+
+      <text x="1394" y="1326" class="leg-txt">Multiplicidades: <tspan font-weight="800" fill="#0F172A">1</tspan> (exato) • <tspan font-weight="800" fill="#0F172A">0..1</tspan> (opcional) • <tspan font-weight="800" fill="#0F172A">1..*</tspan> / <tspan font-weight="800" fill="#0F172A">0..*</tspan> (vários)</text>
+    </svg>
+  </div>
+
+  <script>
+    function getCleanSvgString() {
+      const svg = document.getElementById('classDiagram');
+      const serializer = new XMLSerializer();
+      return '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\r\n' + serializer.serializeToString(svg);
+    }
+
+    function downloadSVG() {
+      const blob = new Blob([getCleanSvgString()], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '5.3-diagrama-classes-buscanet.svg';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadPNG() {
+      const blob = new Blob([getCleanSvgString()], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const scale = 2; // Ultra-HD 3680 x 2760 px
+        const canvas = document.createElement('canvas');
+        canvas.width = 1840 * scale;
+        canvas.height = 1380 * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png', 1.0);
+        a.download = '5.3-diagrama-classes-buscanet-UltraHD.png';
+        a.click();
+      };
+      img.src = url;
+    }
+  </script>
+</body>
+</html>

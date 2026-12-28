@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5.2. Diagrama de Atividades com Raias (Swimlanes) — SISTEMA BUSCA.NET</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+      background: #0F172A;
+      color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .toolbar {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(30, 41, 59, 0.96);
+      border: 1px solid #334155;
+      padding: 12px 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .toolbar span { font-size: 13.5px; margin-right: 8px; color: #CBD5E1; }
+    .btn {
+      border: none;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-png { background: #3B82F6; color: #FFFFFF; }
+    .btn-svg { background: #10B981; color: #FFFFFF; }
+    .btn-pdf { background: #F59E0B; color: #0F172A; }
+
+    .stage {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    svg#activityDiagram {
+      width: 1360px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @page { size: A4 portrait; margin: 6mm; }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar { display: none !important; }
+      .stage { box-shadow: none; padding: 0; border-radius: 0; }
+      svg#activityDiagram { width: 100%; height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span><strong>UML 2.5 • Swimlanes</strong> — 5.2. Diagrama de Atividades (BUSCA.NET)</span>
+    <button class="btn btn-png" onclick="downloadPNG()">🖼️ Baixar PNG Ultra-HD (3040×3780)</button>
+    <button class="btn btn-svg" onclick="downloadSVG()">⬇️ Baixar SVG (Vetor Puro)</button>
+    <button class="btn btn-pdf" onclick="window.print()">🖨️ Salvar em PDF</button>
+  </div>
+
+  <div class="stage">
+    <svg id="activityDiagram" xmlns="http://www.w3.org/2000/svg" width="1520" height="1890" viewBox="0 0 1520 1890">
+      <style>
+        text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; }
+        .doc-title { font-size: 21px; font-weight: 800; fill: #0F172A; }
+        .doc-sub { font-size: 12.5px; font-weight: 500; fill: #64748B; }
+        .lane-title { font-size: 13px; font-weight: 800; fill: #FFFFFF; }
+        .lane-sub { font-size: 10.5px; font-weight: 500; fill: rgba(255,255,255,0.88); }
+        .act-id { font-size: 9.5px; font-weight: 800; letter-spacing: 0.6px; }
+        .act-txt { font-size: 11.2px; font-weight: 600; fill: #0F172A; }
+        .dec-txt { font-size: 10.5px; font-weight: 700; fill: #7C2D12; }
+        .guard { font-size: 10.5px; font-weight: 800; }
+        .phase-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; fill: #64748B; }
+        .legend-title { font-size: 12px; font-weight: 800; fill: #0F172A; }
+        .legend-txt { font-size: 11px; font-weight: 600; fill: #334155; }
+      </style>
+
+      <defs>
+        <filter id="boxShadow" x="-6%" y="-10%" width="112%" height="128%">
+          <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.08"/>
+        </filter>
+        <!-- Seta Padrão (Slate Escuro) -->
+        <marker id="arrowMain" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+          <path d="M 0.5 1 L 9 5 L 0.5 9 z" fill="#334155"/>
+        </marker>
+        <!-- Seta Aprovação (Verde) -->
+        <marker id="arrowYes" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+          <path d="M 0.5 1 L 9 5 L 0.5 9 z" fill="#15803D"/>
+        </marker>
+        <!-- Seta Reprovação / Exceção (Vermelho) -->
+        <marker id="arrowNo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto">
+          <path d="M 0.5 1 L 9 5 L 0.5 9 z" fill="#DC2626"/>
+        </marker>
+      </defs>
+
+      <!-- Fundo Branco -->
+      <rect width="1520" height="1890" fill="#FFFFFF"/>
+
+      <!-- ==================== CABEÇALHO DO DIAGRAMA ==================== -->
+      <rect x="40" y="18" width="6" height="44" rx="3" fill="#2563EB"/>
+      <text x="58" y="38" class="doc-title">5.2. DIAGRAMA DE ATIVIDADES COM RAIAS (SWIMLANES) — SISTEMA BUSCA.NET</text>
+      <text x="58" y="58" class="doc-sub">Fluxo Ponta a Ponta: Onboarding • Triagem de Balcão • Instalação Externa • Bonificação PIX (R$ 100) • Liquidação Financeira</text>
+      <rect x="1294" y="24" width="186" height="32" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.4"/>
+      <text x="1387" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">Notação UML 2.5</text>
+
+      <!-- ==================== 6 RAIAS (SWIMLANES) ==================== -->
+      <!-- Fundos alternados das raias (x=40..1480, 240px cada) -->
+      <rect x="40"   y="130" width="240" height="1635" fill="#F8FBFF" stroke="#CBD5E1" stroke-width="1.2"/>
+      <rect x="280"  y="130" width="240" height="1635" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+      <rect x="520"  y="130" width="240" height="1635" fill="#FFFBF5" stroke="#CBD5E1" stroke-width="1.2"/>
+      <rect x="760"  y="130" width="240" height="1635" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+      <rect x="1000" y="130" width="240" height="1635" fill="#FFFDF4" stroke="#CBD5E1" stroke-width="1.2"/>
+      <rect x="1240" y="130" width="240" height="1635" fill="#F6FEF9" stroke="#CBD5E1" stroke-width="1.2"/>
+
+      <!-- Divisórias sutis de Macro-Etapas -->
+      <g stroke="#CBD5E1" stroke-width="1" stroke-dasharray="6,5">
+        <line x1="40" y1="500"  x2="1480" y2="500"/>
+        <line x1="40" y1="1006" x2="1480" y2="1006"/>
+        <line x1="40" y1="1414" x2="1480" y2="1414"/>
+      </g>
+      <text x="1472" y="148"  text-anchor="end" class="phase-tag">FASE 1 • ENTRADA E ONBOARDING</text>
+      <text x="1472" y="518"  text-anchor="end" class="phase-tag">FASE 2 • TRIAGEM E VALIDAÇÃO DE BALCÃO</text>
+      <text x="1472" y="1024" text-anchor="end" class="phase-tag">FASE 3 • INSTALAÇÃO FÍSICA E GATILHO DO BÔNUS</text>
+      <text x="1472" y="1432" text-anchor="end" class="phase-tag">FASE 4 • AUDITORIA E LIQUIDAÇÃO FINANCEIRA</text>
+
+      <!-- Cabeçalhos das 6 Raias (y=80..130) -->
+      <path d="M40,90 Q40,80 50,80 L280,80 L280,130 L40,130 Z" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="1"/>
+      <text x="160" y="102" text-anchor="middle" class="lane-title">1. CLIENTE</text>
+      <text x="160" y="119" text-anchor="middle" class="lane-sub">Web / App</text>
+
+      <rect x="280" y="80" width="240" height="50" fill="#0F172A" stroke="#0F172A" stroke-width="1"/>
+      <text x="400" y="102" text-anchor="middle" class="lane-title">2. SISTEMA BUSCA.NET</text>
+      <text x="400" y="119" text-anchor="middle" class="lane-sub">Motor de Regras &amp; Filas</text>
+
+      <rect x="520" y="80" width="240" height="50" fill="#C2410C" stroke="#9A3412" stroke-width="1"/>
+      <text x="640" y="102" text-anchor="middle" class="lane-title">3. ATENDENTE DE BALCÃO</text>
+      <text x="640" y="119" text-anchor="middle" class="lane-sub">Mesa Operacional (Web)</text>
+
+      <rect x="760" y="80" width="240" height="50" fill="#475569" stroke="#334155" stroke-width="1"/>
+      <text x="880" y="102" text-anchor="middle" class="lane-title">4. OPERADORA EXTERNA</text>
+      <text x="880" y="119" text-anchor="middle" class="lane-sub">Claro / Vivo / Oi / Neon</text>
+
+      <rect x="1000" y="80" width="240" height="50" fill="#B45309" stroke="#92400E" stroke-width="1"/>
+      <text x="1120" y="102" text-anchor="middle" class="lane-title">5. INDICADOR</text>
+      <text x="1120" y="119" text-anchor="middle" class="lane-sub">Web / App (Bônus PIX)</text>
+
+      <path d="M1240,80 L1470,80 Q1480,80 1480,90 L1480,130 L1240,130 Z" fill="#047857" stroke="#065F46" stroke-width="1"/>
+      <text x="1360" y="102" text-anchor="middle" class="lane-title">6. OPERADOR FINANCEIRO</text>
+      <text x="1360" y="119" text-anchor="middle" class="lane-sub">Liquidação PIX (Web)</text>
+
+      <!-- Borda Externa Geral do Quadro de Raias -->
+      <rect x="40" y="80" width="1440" height="1685" rx="10" fill="none" stroke="#1E293B" stroke-width="2.2"/>
+
+      <!-- ==================== CONEXÕES DO FLUXO PRINCIPAL (SEM CRUZAMENTOS) ==================== -->
+      <g fill="none" stroke="#334155" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Start -> A1 -> A2 -> A3 -> A4 -> A5 -->
+        <line x1="166" y1="166" x2="166" y2="181" marker-end="url(#arrowMain)"/>
+        <line x1="166" y1="230" x2="166" y2="245" marker-end="url(#arrowMain)"/>
+        <line x1="166" y1="294" x2="166" y2="309" marker-end="url(#arrowMain)"/>
+        <line x1="166" y1="358" x2="166" y2="373" marker-end="url(#arrowMain)"/>
+        <line x1="166" y1="422" x2="166" y2="437" marker-end="url(#arrowMain)"/>
+
+        <!-- A5 -> S1 -> S2 -> B1 -> B2 -> B3 -->
+        <line x1="260" y1="463" x2="303" y2="463" marker-end="url(#arrowMain)"/>
+        <line x1="400" y1="486" x2="400" y2="503" marker-end="url(#arrowMain)"/>
+        <line x1="494" y1="529" x2="539" y2="529" marker-end="url(#arrowMain)"/>
+        <line x1="636" y1="552" x2="636" y2="569" marker-end="url(#arrowMain)"/>
+        <line x1="636" y1="618" x2="636" y2="635" marker-end="url(#arrowMain)"/>
+
+        <!-- B5 -> B6 -> B7 -> S4 -->
+        <line x1="636" y1="858" x2="636" y2="875" marker-end="url(#arrowMain)"/>
+        <line x1="636" y1="924" x2="636" y2="941" marker-end="url(#arrowMain)"/>
+        <line x1="542" y1="967" x2="497" y2="967" marker-end="url(#arrowMain)"/>
+
+        <!-- S4 -> Fork Bar -->
+        <line x1="400" y1="990" x2="400" y2="1019" marker-end="url(#arrowMain)"/>
+
+        <!-- Fork Bar -> A7, O1, I1 (três níveis paralelos sem cruzamento) -->
+        <path d="M 360,1029 L 360,1048 L 166,1048 L 166,1065" marker-end="url(#arrowMain)"/>
+        <path d="M 400,1029 L 400,1048 L 880,1048 L 880,1065" marker-end="url(#arrowMain)"/>
+        <path d="M 440,1029 L 440,1037 L 1120,1037 L 1120,1065" marker-end="url(#arrowMain)"/>
+
+        <!-- O1 -> I2 -->
+        <path d="M 880,1114 L 880,1168 L 1023,1168" marker-end="url(#arrowMain)"/>
+
+        <!-- I2 -> S5 -->
+        <path d="M 1120,1191 L 1120,1238 L 497,1238" marker-end="url(#arrowMain)"/>
+
+        <!-- S5 -> I3 -->
+        <path d="M 400,1261 L 400,1308 L 1023,1308" marker-end="url(#arrowMain)"/>
+
+        <!-- I3 -> S6 -->
+        <path d="M 1120,1331 L 1120,1378 L 497,1378" marker-end="url(#arrowMain)"/>
+
+        <!-- S6 -> F1 -->
+        <path d="M 400,1401 L 400,1448 L 1263,1448" marker-end="url(#arrowMain)"/>
+
+        <!-- F1 -> F2 -> F3 -> S7 -> EndNode -->
+        <line x1="1360" y1="1471" x2="1360" y2="1492" marker-end="url(#arrowMain)"/>
+        <line x1="1360" y1="1541" x2="1360" y2="1562" marker-end="url(#arrowMain)"/>
+        <path d="M 1360,1611 L 1360,1658 L 497,1658" marker-end="url(#arrowMain)"/>
+        <line x1="400" y1="1681" x2="400" y2="1709" marker-end="url(#arrowMain)"/>
+      </g>
+
+      <!-- ==================== FLUXO DE EXCEÇÃO [NÃO] (VERMELHO) ==================== -->
+      <g fill="none" stroke="#DC2626" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+        <!-- B3 --[Não]--> B4 -> S3 -> A6 -> volta para A5 -->
+        <line x1="636" y1="706" x2="636" y2="735" marker-end="url(#arrowNo)"/>
+        <line x1="542" y1="761" x2="497" y2="761" marker-end="url(#arrowNo)"/>
+        <line x1="306" y1="761" x2="263" y2="761" marker-end="url(#arrowNo)"/>
+        <path d="M 72,761 L 54,761 L 54,463 L 69,463" stroke-dasharray="6,4" marker-end="url(#arrowNo)"/>
+      </g>
+      <!-- Etiqueta [Não] -->
+      <rect x="644" y="710" width="42" height="19" rx="9" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1"/>
+      <text x="665" y="723" text-anchor="middle" class="guard" fill="#B91C1C">Não</text>
+      <!-- Etiqueta Reenvio no loop -->
+      <rect x="44" y="592" width="20" height="62" rx="6" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1"/>
+      <text x="58" y="623" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C" transform="rotate(-90 54 623)">REENVIO</text>
+
+      <!-- ==================== FLUXO DE APROVAÇÃO [SIM] (VERDE) ==================== -->
+      <path d="M 716,672 L 746,672 L 746,835 L 733,835" fill="none" stroke="#15803D" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrowYes)"/>
+      <rect x="717" y="647" width="38" height="19" rx="9" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1"/>
+      <text x="736" y="660" text-anchor="middle" class="guard" fill="#15803D">Sim</text>
+
+      <!-- ==================== NÓS DE CONTROLE UML ==================== -->
+      <!-- Nó Inicial (●) -->
+      <circle cx="166" cy="156" r="10.5" fill="#0F172A"/>
+      <text x="184" y="160" font-size="10" font-weight="700" fill="#475569">Início</text>
+
+      <!-- Barra de Paralelismo (Fork Bar UML) -->
+      <rect x="340" y="1022" width="120" height="7" rx="3.5" fill="#0F172A"/>
+
+      <!-- Nó Final (◉) -->
+      <circle cx="400" cy="1726" r="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.4"/>
+      <circle cx="400" cy="1726" r="8.5" fill="#0F172A"/>
+      <text x="424" y="1730" font-size="10.5" font-weight="700" fill="#0F172A">Fim do Processo</text>
+
+      <!-- ==================== ATIVIDADES — RAIA 1: CLIENTE (cx=166) ==================== -->
+      <g filter="url(#boxShadow)" text-anchor="middle">
+        <!-- A1 -->
+        <rect x="72" y="184" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="166" y="201" class="act-id" fill="#1D4ED8">A1 • VITRINE</text>
+        <text x="166" y="218" class="act-txt">Acessar Banners Promocionais</text>
+
+        <!-- A2 -->
+        <rect x="72" y="248" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="166" y="265" class="act-id" fill="#1D4ED8">A2 • PLANO</text>
+        <text x="166" y="282" class="act-txt">Comparar e Escolher Plano</text>
+
+        <!-- A3 -->
+        <rect x="72" y="312" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="166" y="329" class="act-id" fill="#1D4ED8">A3 • CADASTRO</text>
+        <text x="166" y="346" class="act-txt">Preencher Dados e Endereço</text>
+
+        <!-- A4 -->
+        <rect x="72" y="376" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="166" y="393" class="act-id" fill="#1D4ED8">A4 • BIOMETRIA</text>
+        <text x="166" y="410" class="act-txt">Capturar Docs e Selfie Facial</text>
+
+        <!-- A5 -->
+        <rect x="72" y="440" width="188" height="46" rx="10" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+        <text x="166" y="457" class="act-id" fill="#1D4ED8">A5 • SUBMISSÃO</text>
+        <text x="166" y="474" class="act-txt">Enviar Proposta de Contratação</text>
+
+        <!-- A6 (Exceção) -->
+        <rect x="72" y="738" width="188" height="46" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+        <text x="166" y="755" class="act-id" fill="#B91C1C">A6 • CORREÇÃO</text>
+        <text x="166" y="772" class="act-txt">Reenviar Documentos Corrigidos</text>
+
+        <!-- A7 -->
+        <rect x="72" y="1068" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="166" y="1085" class="act-id" fill="#1D4ED8">A7 • ACOMPANHAMENTO</text>
+        <text x="166" y="1102" class="act-txt">Acompanhar Status Instalação</text>
+      </g>
+
+      <!-- ==================== ATIVIDADES — RAIA 2: SISTEMA BUSCA.NET (cx=400) ==================== -->
+      <g filter="url(#boxShadow)" text-anchor="middle">
+        <!-- S1 -->
+        <rect x="306" y="440" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+        <text x="400" y="457" class="act-id" fill="#334155">S1 • VALIDAÇÃO</text>
+        <text x="400" y="474" class="act-txt">Registrar e Validar Proposta</text>
+
+        <!-- S2 -->
+        <rect x="306" y="506" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+        <text x="400" y="523" class="act-id" fill="#334155">S2 • FILA</text>
+        <text x="400" y="540" class="act-txt">Enfileirar na Mesa de Balcão</text>
+
+        <!-- S3 (Exceção) -->
+        <rect x="306" y="738" width="188" height="46" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+        <text x="400" y="755" class="act-id" fill="#B91C1C">S3 • ALERTA</text>
+        <text x="400" y="772" class="act-txt">Notificar Pendência ao Cliente</text>
+
+        <!-- S4 -->
+        <rect x="306" y="944" width="188" height="46" rx="10" fill="#F1F5F9" stroke="#0F172A" stroke-width="2"/>
+        <text x="400" y="961" class="act-id" fill="#0F172A">S4 • STATUS</text>
+        <text x="400" y="978" class="act-txt">Atualizar: Aguard. Instalação</text>
+
+        <!-- S5 -->
+        <rect x="306" y="1215" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+        <text x="400" y="1232" class="act-id" fill="#334155">S5 • GATILHO BÔNUS</text>
+        <text x="400" y="1249" class="act-txt">Liberar Botão de Bônus PIX</text>
+
+        <!-- S6 -->
+        <rect x="306" y="1355" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"/>
+        <text x="400" y="1372" class="act-id" fill="#334155">S6 • ORDEM PAGTO.</text>
+        <text x="400" y="1389" class="act-txt">Gerar Ordem R$ 100 na Fila</text>
+
+        <!-- S7 -->
+        <rect x="306" y="1635" width="188" height="46" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+        <text x="400" y="1652" class="act-id" fill="#047857">S7 • ENCERRAMENTO</text>
+        <text x="400" y="1669" class="act-txt">Concluído/Pago + Notificar</text>
+      </g>
+
+      <!-- ==================== ATIVIDADES — RAIA 3: BALCÃO (cx=636) ==================== -->
+      <g filter="url(#boxShadow)" text-anchor="middle">
+        <!-- B1 -->
+        <rect x="542" y="506" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+        <text x="636" y="523" class="act-id" fill="#C2410C">B1 • TRIAGEM</text>
+        <text x="636" y="540" class="act-txt">Abrir Proposta na Fila</text>
+
+        <!-- B2 -->
+        <rect x="542" y="572" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+        <text x="636" y="589" class="act-id" fill="#C2410C">B2 • CONFERÊNCIA</text>
+        <text x="636" y="606" class="act-txt">Conferir Docs e Biometria</text>
+
+        <!-- B3 (Losango de Decisão UML) -->
+        <polygon points="636,638 716,672 636,706 556,672" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.2"/>
+        <text x="636" y="669" class="dec-txt">B3: Docs Legíveis</text>
+        <text x="636" y="683" class="dec-txt">e Válidos?</text>
+
+        <!-- B4 (Exceção) -->
+        <rect x="542" y="738" width="188" height="46" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+        <text x="636" y="755" class="act-id" fill="#B91C1C">B4 • REPROVAÇÃO</text>
+        <text x="636" y="772" class="act-txt">Reprovar e Informar Motivo</text>
+
+        <!-- B5 -->
+        <rect x="542" y="812" width="188" height="46" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+        <text x="636" y="829" class="act-id" fill="#15803D">B5 • APROVAÇÃO</text>
+        <text x="636" y="846" class="act-txt">Aprovar Documentação</text>
+
+        <!-- B6 -->
+        <rect x="542" y="878" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+        <text x="636" y="895" class="act-id" fill="#C2410C">B6 • OPERADORA</text>
+        <text x="636" y="912" class="act-txt">Inserir Pedido no App Parceiro</text>
+
+        <!-- B7 -->
+        <rect x="542" y="944" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+        <text x="636" y="961" class="act-id" fill="#C2410C">B7 • PROTOCOLO</text>
+        <text x="636" y="978" class="act-txt">Registrar Protocolo no Sistema</text>
+      </g>
+
+      <!-- ==================== ATIVIDADES — RAIA 4: OPERADORA EXTERNA (cx=880) ==================== -->
+      <g filter="url(#boxShadow)" text-anchor="middle">
+        <!-- O1 -->
+        <rect x="786" y="1068" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+        <text x="880" y="1085" class="act-id" fill="#334155">O1 • CAMPO</text>
+        <text x="880" y="1102" class="act-txt">Técnico Instala na Residência</text>
+      </g>
+
+      <!-- ==================== ATIVIDADES — RAIA 5: INDICADOR (cx=1120) ==================== -->
+      <g filter="url(#boxShadow)" text-anchor="middle">
+        <!-- I1 -->
+        <rect x="1026" y="1068" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+        <text x="1120" y="1085" class="act-id" fill="#B45309">I1 • CONSULTA</text>
+        <text x="1120" y="1102" class="act-txt">Acompanhar Indicação (CPF)</text>
+
+        <!-- I2 -->
+        <rect x="1026" y="1145" width="188" height="46" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+        <text x="1120" y="1162" class="act-id" fill="#B45309">I2 • CONFIRMAÇÃO</text>
+        <text x="1120" y="1179" class="act-txt">Confirmar Instalação Física</text>
+
+        <!-- I3 -->
+        <rect x="1026" y="1285" width="188" height="46" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+        <text x="1120" y="1302" class="act-id" fill="#B45309">I3 • RESGATE PIX</text>
+        <text x="1120" y="1319" class="act-txt">Solicitar R$ 100 e Validar PIX</text>
+      </g>
+
+      <!-- ==================== ATIVIDADES — RAIA 6: FINANCEIRO (cx=1360) ==================== -->
+      <g filter="url(#boxShadow)" text-anchor="middle">
+        <!-- F1 -->
+        <rect x="1266" y="1425" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+        <text x="1360" y="1442" class="act-id" fill="#047857">F1 • FILA PIX</text>
+        <text x="1360" y="1459" class="act-txt">Acessar Pagamentos Pendentes</text>
+
+        <!-- F2 -->
+        <rect x="1266" y="1495" width="188" height="46" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+        <text x="1360" y="1512" class="act-id" fill="#047857">F2 • TRANSFERÊNCIA</text>
+        <text x="1360" y="1529" class="act-txt">Executar PIX no Internet Bank</text>
+
+        <!-- F3 -->
+        <rect x="1266" y="1565" width="188" height="46" rx="10" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+        <text x="1360" y="1582" class="act-id" fill="#047857">F3 • BAIXA</text>
+        <text x="1360" y="1599" class="act-txt">Anexar Comprovante e Baixar</text>
+      </g>
+
+      <!-- ==================== LEGENDA UML 2.5 ==================== -->
+      <rect x="40" y="1784" width="1440" height="84" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="64" y="1808" class="legend-title">LEGENDA — NOTAÇÃO UML 2.5 (DIAGRAMA DE ATIVIDADES)</text>
+
+      <!-- Item 1 -->
+      <circle cx="74" cy="1840" r="8" fill="#0F172A"/>
+      <text x="90" y="1844" class="legend-txt">Nó Inicial</text>
+
+      <!-- Item 2 -->
+      <rect x="180" y="1828" width="38" height="22" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+      <text x="228" y="1844" class="legend-txt">Atividade / Ação</text>
+
+      <!-- Item 3 -->
+      <polygon points="376,1827 394,1839 376,1851 358,1839" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.8"/>
+      <text x="404" y="1844" class="legend-txt">Ponto de Decisão</text>
+
+      <!-- Item 4 -->
+      <rect x="546" y="1836" width="44" height="6" rx="3" fill="#0F172A"/>
+      <text x="600" y="1844" class="legend-txt">Fork (Ações Paralelas)</text>
+
+      <!-- Item 5 -->
+      <line x1="774" y1="1839" x2="826" y2="1839" stroke="#15803D" stroke-width="2.2" marker-end="url(#arrowYes)"/>
+      <text x="836" y="1844" class="legend-txt" fill="#15803D">Fluxo Aprovado [Sim]</text>
+
+      <!-- Item 6 -->
+      <line x1="1014" y1="1839" x2="1066" y2="1839" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arrowNo)"/>
+      <text x="1076" y="1844" class="legend-txt" fill="#B91C1C">Exceção / Retorno [Não]</text>
+
+      <!-- Item 7 -->
+      <circle cx="1282" cy="1839" r="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+      <circle cx="1282" cy="1839" r="6" fill="#0F172A"/>
+      <text x="1302" y="1844" class="legend-txt">Nó Final (Concluído)</text>
+    </svg>
+  </div>
+
+  <script>
+    function getCleanSvgString() {
+      const svg = document.getElementById('activityDiagram');
+      const serializer = new XMLSerializer();
+      return '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\r\n' + serializer.serializeToString(svg);
+    }
+
+    function downloadSVG() {
+      const blob = new Blob([getCleanSvgString()], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '5.2-diagrama-atividades-buscanet.svg';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadPNG() {
+      const blob = new Blob([getCleanSvgString()], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const scale = 2; // Ultra-HD 3040 x 3780 px
+        const canvas = document.createElement('canvas');
+        canvas.width = 1520 * scale;
+        canvas.height = 1890 * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png', 1.0);
+        a.download = '5.2-diagrama-atividades-buscanet-UltraHD.png';
+        a.click();
+      };
+      img.src = url;
+    }
+  </script>
+</body>
+</html>

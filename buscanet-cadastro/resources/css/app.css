@@ -1,0 +1,44 @@
+/* StyleX generated atomic CSS */
+@stylex;
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+body {
+    background-color: #020B1C;
+    color: #FFFFFF;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+/* Scrollbar sutil no tema SpaceX Busca.net */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #020B1C;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(20, 200, 255, 0.28);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(20, 200, 255, 0.52);
+}
+
+/* Ajuste de input date no tema escuro */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.85) sepia(0.2) saturate(3) hue-rotate(175deg);
+    cursor: pointer;
+}

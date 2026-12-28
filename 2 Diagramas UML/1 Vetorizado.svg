@@ -1,0 +1,226 @@
+<?xml version="1.0" standalone="no"?>
+<svg id="umlDiagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 945">
+      <defs>
+        <!-- Seta aberta padrão UML para <<include>> (Azul) -->
+        <marker id="arrowInclude" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+          <path d="M1,1 L10,6 L1,11" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <!-- Seta aberta padrão UML para <<extend>> (Âmbar/Laranja) -->
+        <marker id="arrowExtend" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+          <path d="M1,1 L10,6 L1,11" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+        <!-- Sombra leve para elipses -->
+        <filter id="softShadow" x="-5%" y="-10%" width="110%" height="125%">
+          <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.07"/>
+        </filter>
+        <!-- Ícone Reutilizável de Ator UML (Boneco Palito) -->
+        <g id="umlActor">
+          <circle cx="0" cy="-24" r="11" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.4"/>
+          <line x1="0" y1="-13" x2="0" y2="14" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="-18" y1="-4" x2="18" y2="-4" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="0" y1="14" x2="-15" y2="34" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="0" y1="14" x2="15" y2="34" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+      </defs>
+
+      <!-- Fundo Branco (para exportação PNG limpa) -->
+      <rect width="1340" height="945" fill="#FFFFFF"/>
+
+      <!-- Título Superior -->
+      <text x="670" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0F172A" letter-spacing="0.5">
+        DIAGRAMA DE CASOS DE USO — SISTEMA BUSCA.NET (WEB &amp; APP)
+      </text>
+
+      <!-- ==================== FRONTEIRA DO SISTEMA ==================== -->
+      <rect x="220" y="45" width="900" height="752" rx="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.4"/>
+      <path d="M220,55 Q220,45 230,45 L1110,45 Q1120,45 1120,55 L1120,86 L220,86 Z" fill="#0F172A"/>
+      <text x="670" y="71" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF" letter-spacing="1">
+        SISTEMA BUSCA.NET (Web &amp; App)
+      </text>
+
+      <!-- ==================== MÓDULOS (AGRUPAMENTOS VISUAIS) ==================== -->
+      <!-- Módulo 1: Vitrine e Campanhas -->
+      <rect x="240" y="100" width="415" height="142" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.3" stroke-dasharray="5,3"/>
+      <text x="254" y="118" font-size="11" font-weight="700" fill="#1E40AF" letter-spacing="0.5">MÓDULO VITRINE E CAMPANHAS</text>
+
+      <!-- Módulo 2: Contratação e Onboarding -->
+      <rect x="240" y="256" width="415" height="244" rx="8" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.3" stroke-dasharray="5,3"/>
+      <text x="254" y="274" font-size="11" font-weight="700" fill="#166534" letter-spacing="0.5">MÓDULO CONTRATAÇÃO E ONBOARDING</text>
+
+      <!-- Módulo 3: Indicador -->
+      <rect x="240" y="514" width="415" height="182" rx="8" fill="#FEFCE8" stroke="#FEF08A" stroke-width="1.3" stroke-dasharray="5,3"/>
+      <text x="254" y="532" font-size="11" font-weight="700" fill="#854D0E" letter-spacing="0.5">MÓDULO INDICADOR</text>
+
+      <!-- Módulo 4: Balcão Operacional -->
+      <rect x="685" y="100" width="415" height="244" rx="8" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.3" stroke-dasharray="5,3"/>
+      <text x="699" y="118" font-size="11" font-weight="700" fill="#9A3412" letter-spacing="0.5">MÓDULO BALCÃO OPERACIONAL</text>
+
+      <!-- Módulo 5: Financeiro -->
+      <rect x="685" y="358" width="415" height="182" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.3" stroke-dasharray="5,3"/>
+      <text x="699" y="376" font-size="11" font-weight="700" fill="#065F46" letter-spacing="0.5">MÓDULO FINANCEIRO</text>
+
+      <!-- Módulo 6: Gestão Administrativa -->
+      <rect x="685" y="554" width="415" height="224" rx="8" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.3" stroke-dasharray="5,3"/>
+      <text x="699" y="572" font-size="11" font-weight="700" fill="#5B21B6" letter-spacing="0.5">MÓDULO GESTÃO ADMINISTRATIVA</text>
+
+      <!-- ==================== ASSOCIAÇÕES (ATORES <-> CASOS DE USO) ==================== -->
+      <g stroke="#334155" stroke-width="1.7" fill="none">
+        <!-- Cliente -> UC01, UC02, UC03, UC05 -->
+        <line x1="126" y1="286" x2="275" y2="150"/>
+        <line x1="126" y1="286" x2="275" y2="210"/>
+        <line x1="126" y1="286" x2="275" y2="308"/>
+        <line x1="126" y1="286" x2="275" y2="466"/>
+
+        <!-- Indicador -> UC05, UC10, UC09 -->
+        <line x1="126" y1="576" x2="275" y2="466"/>
+        <line x1="126" y1="576" x2="275" y2="568"/>
+        <line x1="126" y1="576" x2="275" y2="656"/>
+
+        <!-- Atendente Balcão -> UC06, UC08 -->
+        <line x1="1214" y1="226" x2="1064" y2="152"/>
+        <line x1="1214" y1="226" x2="1064" y2="310"/>
+
+        <!-- Operador Financeiro -> UC11 -->
+        <line x1="1214" y1="412" x2="1064" y2="412"/>
+
+        <!-- Administrador -> UC13, UC14, UC15 -->
+        <line x1="1214" y1="672" x2="1064" y2="608"/>
+        <line x1="1214" y1="672" x2="1064" y2="672"/>
+        <line x1="1214" y1="672" x2="1064" y2="736"/>
+      </g>
+
+      <!-- ==================== RELAÇÕES <<include>> E <<extend>> ==================== -->
+      <!-- UC03 --<<include>>--> UC04 --&gt;
+      <line x1="447" y1="332" x2="447" y2="365" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrowInclude)"/>
+      <rect x="456" y="340" width="70" height="17" rx="4" fill="#DBEAFE"/>
+      <text x="491" y="352" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">«include»</text>
+
+      <!-- UC10 --<<include>>--> UC09 --&gt;
+      <line x1="447" y1="592" x2="447" y2="629" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrowInclude)"/>
+      <rect x="456" y="601" width="70" height="17" rx="4" fill="#DBEAFE"/>
+      <text x="491" y="613" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">«include»</text>
+
+      <!-- UC07 --<<extend>>--> UC06 (Padrão UML 2.5: opcional aponta para o base) --&gt;
+      <line x1="892" y1="214" x2="892" y2="179" stroke="#D97706" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrowExtend)"/>
+      <rect x="901" y="188" width="66" height="17" rx="4" fill="#FEF3C7"/>
+      <text x="934" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">«extend»</text>
+
+      <!-- UC11 --<<include>>--> UC12 --&gt;
+      <line x1="892" y1="436" x2="892" y2="471" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrowInclude)"/>
+      <rect x="901" y="445" width="70" height="17" rx="4" fill="#DBEAFE"/>
+      <text x="936" y="457" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">«include»</text>
+
+      <!-- ==================== CASOS DE USO (ELIPSES UML) ==================== -->
+      <g filter="url(#softShadow)" font-size="12" font-weight="600" fill="#0F172A" text-anchor="middle">
+        <!-- Coluna Esquerda -->
+        <ellipse cx="447" cy="150" rx="172" ry="23" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="447" y="154">UC01: Visualizar Banners e Campanhas</text>
+
+        <ellipse cx="447" cy="210" rx="172" ry="23" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="447" y="214">UC02: Comparar e Selecionar Planos</text>
+
+        <ellipse cx="447" cy="308" rx="172" ry="23" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+        <text x="447" y="312">UC03: Preencher Cadastro de Contratação</text>
+
+        <ellipse cx="447" cy="392" rx="172" ry="23" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.8"/>
+        <text x="447" y="396">UC04: Capturar Documentos e Biometria Facial</text>
+
+        <ellipse cx="447" cy="466" rx="172" ry="23" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.1"/>
+        <text x="447" y="470">UC05: Acompanhar Andamento do Pedido</text>
+
+        <ellipse cx="447" cy="568" rx="172" ry="23" fill="#FFFFFF" stroke="#CA8A04" stroke-width="1.8"/>
+        <text x="447" y="572">UC10: Solicitar Bônus de R$ 100 via PIX</text>
+
+        <ellipse cx="447" cy="656" rx="172" ry="23" fill="#FFFFFF" stroke="#CA8A04" stroke-width="1.8"/>
+        <text x="447" y="660">UC09: Confirmar Instalação Realizada</text>
+
+        <!-- Coluna Direita -->
+        <ellipse cx="892" cy="152" rx="172" ry="23" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+        <text x="892" y="156">UC06: Conferir Documentos e Biometria</text>
+
+        <ellipse cx="892" cy="238" rx="172" ry="23" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+        <text x="892" y="242">UC07: Solicitar Correção de Documentos</text>
+
+        <ellipse cx="892" cy="310" rx="172" ry="23" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+        <text x="892" y="314">UC08: Registrar Pedido na Operadora</text>
+
+        <ellipse cx="892" cy="412" rx="172" ry="23" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+        <text x="892" y="416">UC11: Realizar PIX Manual e Baixar Atividade</text>
+
+        <ellipse cx="892" cy="498" rx="172" ry="23" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+        <text x="892" y="502">UC12: Anexar Comprovante do PIX</text>
+
+        <ellipse cx="892" cy="608" rx="172" ry="23" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+        <text x="892" y="612">UC13: Gerenciar Banners Promocionais</text>
+
+        <ellipse cx="892" cy="672" rx="172" ry="23" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+        <text x="892" y="676">UC14: Gerenciar Planos e Operadoras</text>
+
+        <ellipse cx="892" cy="736" rx="172" ry="23" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+        <text x="892" y="740">UC15: Gerenciar Usuários e Permissões</text>
+      </g>
+
+      <!-- Nota Compartilhada CPF no UC05 -->
+      <rect x="245" y="710" width="405" height="66" rx="6" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.4"/>
+      <text x="259" y="730" font-size="11" font-weight="700" fill="#0F766E">📌 Regra de Intersecção (Cliente &amp; Indicador):</text>
+      <text x="259" y="748" font-size="11" fill="#1E293B">Ambos compartilham o acesso ao UC05 (Acompanhar Andamento do Pedido)</text>
+      <text x="259" y="764" font-size="11" fill="#1E293B">com base na unificação de cadastro por CPF.</text>
+
+      <!-- ==================== ATORES (EXTERNOS À FRONTEIRA) ==================== -->
+      <!-- Ator 1: Cliente -->
+      <g transform="translate(95, 286)">
+        <use href="#umlActor"/>
+        <text x="0" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Cliente</text>
+      </g>
+
+      <!-- Ator 2: Indicador -->
+      <g transform="translate(95, 576)">
+        <use href="#umlActor"/>
+        <text x="0" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Indicador</text>
+      </g>
+
+      <!-- Ator 3: Atendente Balcão -->
+      <g transform="translate(1245, 226)">
+        <use href="#umlActor"/>
+        <text x="0" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Atendente</text>
+        <text x="0" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Balcão</text>
+      </g>
+
+      <!-- Ator 4: Operador Financeiro -->
+      <g transform="translate(1245, 412)">
+        <use href="#umlActor"/>
+        <text x="0" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Operador</text>
+        <text x="0" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Financeiro</text>
+      </g>
+
+      <!-- Ator 5: Administrador -->
+      <g transform="translate(1245, 672)">
+        <use href="#umlActor"/>
+        <text x="0" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Administrador</text>
+      </g>
+
+      <!-- ==================== LEGENDA UML 2.5 ==================== -->
+      <rect x="220" y="814" width="900" height="110" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+      <text x="238" y="836" font-size="12" font-weight="700" fill="#0F172A">LEGENDA DE RELACIONAMENTOS (UML 2.5)</text>
+
+      <!-- Item 1: Associação -->
+      <line x1="238" y1="860" x2="295" y2="860" stroke="#334155" stroke-width="2"/>
+      <text x="305" y="864" font-size="11.5" font-weight="600" fill="#1E293B">Associação Ator ↔ Caso de Uso</text>
+      <text x="305" y="880" font-size="10.5" fill="#475569">Interação direta do ator com a funcionalidade.</text>
+
+      <!-- Item 2: Include -->
+      <line x1="560" y1="860" x2="625" y2="860" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowInclude)"/>
+      <text x="635" y="864" font-size="11.5" font-weight="700" fill="#1D4ED8">«include» (Inclusão Obrigatória)</text>
+      <text x="635" y="880" font-size="10.5" fill="#475569">UC03→UC04 • UC10→UC09 • UC11→UC12</text>
+      <text x="635" y="895" font-size="10.5" fill="#475569">O caso base sempre exige a execução do incluído.</text>
+
+      <!-- Item 3: Extend -->
+      <line x1="885" y1="860" x2="950" y2="860" stroke="#D97706" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowExtend)"/>
+      <text x="960" y="864" font-size="11.5" font-weight="700" fill="#B45309">«extend» (Exceção / Opcional)</text>
+      <text x="960" y="880" font-size="10.5" fill="#475569">UC07 → UC06 (padrão UML 2.5)</text>
+      <text x="960" y="895" font-size="10.5" fill="#475569">Ocorre apenas se houver erro documental.</text>
+
+      <text x="238" y="908" font-size="10.2" fill="#64748B">
+        5 Atores Externos • 6 Módulos Funcionais • 15 Casos de Uso • Fronteira: SISTEMA BUSCA.NET (Web &amp; App)
+      </text>
+    </svg>

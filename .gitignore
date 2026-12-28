@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+*.log
+buscanet-cadastro/.env
+buscanet-cadastro/vendor/
+buscanet-cadastro/node_modules/
+buscanet-cadastro/public/build/
+buscanet-cadastro/database/*.sqlite
