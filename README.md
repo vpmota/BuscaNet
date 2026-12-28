@@ -22,3 +22,14 @@ php artisan serve
 ```
 
 Acesse `http://127.0.0.1:8000`.
+
+## Deploy na VPS com Coolify (Docker Compose)
+
+1. No **Coolify**, clique em **New Resource → Public Repository** (ou **Private Repository** via GitHub App) e informe:
+   - Repositório: `https://github.com/vpmota/BuscaNet`
+   - Branch: `main`
+   - Build Pack: **Docker Compose**
+   - Docker Compose Location: `/docker-compose.yml`
+2. Na aba **General** (serviço `app`), defina seu domínio em **Domains** (ex.: `https://cadastro.seudominio.com.br`) — o Coolify roteia automaticamente via Traefik para a porta `80` do container.
+3. *(Opcional)* Em **Environment Variables**, você pode fixar `APP_KEY` (ex.: `base64:...`); se deixar vazio, o `docker-entrypoint.sh` gera uma chave automaticamente na inicialização.
+4. Clique em **Deploy**. O container compila o frontend (Vite + StyleX) e sobe PHP 8.4 + Apache com healthcheck em `/up`.

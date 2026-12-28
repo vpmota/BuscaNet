@@ -1,0 +1,33 @@
+# ============================================================================
+# BuscaNet — Docker Compose otimizado para Coolify (Traefik + Healthcheck)
+# Apenas frontend gráfico em Laravel 13 + React/TypeScript + StyleX (sem BD)
+# ============================================================================
+
+services:
+  app:
+    build:
+      context: ./buscanet-cadastro
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      # Coolify detecta automaticamente SERVICE_FQDN_APP para gerar domínio/HTTPS
+      - SERVICE_FQDN_APP
+      - APP_NAME=Busca.net
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - APP_LOCALE=pt_BR
+      - APP_FALLBACK_LOCALE=pt_BR
+      - APP_URL=${SERVICE_URL_APP:-http://localhost}
+      - APP_KEY=${APP_KEY:-}
+      - LOG_CHANNEL=stderr
+      - SESSION_DRIVER=array
+      - CACHE_STORE=array
+      - QUEUE_CONNECTION=sync
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1/up || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
