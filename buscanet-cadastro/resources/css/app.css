@@ -9,14 +9,14 @@
 
 html {
     scroll-behavior: smooth;
-    color-scheme: light;
+    color-scheme: dark;
 }
 
 body {
-    background-color: #F4F7FB;
-    color: #0F2342;
+    background-color: #030916;
+    color: #F4F9FF;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 16px;
+    font-size: 15.5px;
     line-height: 1.55;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -24,16 +24,42 @@ body {
 }
 
 ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
 }
 ::-webkit-scrollbar-track {
-    background: #EAF0F7;
+    background: #030916;
 }
 ::-webkit-scrollbar-thumb {
-    background: #B8C9DE;
-    border-radius: 6px;
+    background: rgba(0, 229, 184, 0.32);
+    border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #8FA9C7;
+    background: rgba(20, 200, 255, 0.62);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.88) sepia(0.25) saturate(3.5) hue-rotate(140deg);
+    cursor: pointer;
+}
+
+@keyframes bnPulseRing {
+    0% {
+        transform: scale(1);
+        opacity: 0.85;
+    }
+    70% {
+        transform: scale(2.15);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(2.15);
+        opacity: 0;
+    }
+}
+
+.bn-pin-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bnPulseRing 2.6s ease-out infinite;
 }

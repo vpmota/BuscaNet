@@ -2,45 +2,47 @@ import { useEffect, useState } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import { colors, fonts } from './styles/tokens.stylex';
 import { Navbar, type AppView } from './components/Navbar';
-import { HomeOffers } from './components/HomeOffers';
-import { SimpleCadastroFlow } from './components/SimpleCadastroFlow';
+import { HomeBrazilMap } from './components/HomeBrazilMap';
+import { CityCadastroFlow } from './components/CityCadastroFlow';
 import { EsteiraBkoVendedor } from './components/EsteiraBkoVendedor';
+import { KanbanOperadoras } from './components/KanbanOperadoras';
 import { LogoMark } from './components/LogoMark';
 import {
+    BRAZIL_CITIES,
     INITIAL_DEMO_ORDERS,
-    OPERATORS,
-    type OperatorItem,
-    type OperatorPlan,
+    type CityHub,
     type OrderItem,
 } from './data/mockCatalog';
 
-const STORAGE_KEY = 'buscanet_esteira_orders_v1';
+const STORAGE_KEY = 'buscanet_futurista_orders_v2';
 
 const styles = stylex.create({
     shell: {
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
-        backgroundColor: colors.bgPage,
+        backgroundColor: colors.bgSpace,
+        backgroundImage:
+            'radial-gradient(circle at 18% 8%, rgba(20, 200, 255, 0.08) 0%, transparent 40%), radial-gradient(circle at 86% 18%, rgba(0, 229, 184, 0.09) 0%, transparent 42%)',
     },
     main: {
         flex: 1,
         width: '100%',
-        maxWidth: '1240px',
+        maxWidth: '1380px',
         marginLeft: 'auto',
         marginRight: 'auto',
-        paddingTop: 'clamp(22px, 3.2vw, 36px)',
+        paddingTop: 'clamp(20px, 3vw, 32px)',
         paddingBottom: '56px',
-        paddingLeft: 'clamp(14px, 3.5vw, 36px)',
-        paddingRight: 'clamp(14px, 3.5vw, 36px)',
+        paddingLeft: 'clamp(14px, 3vw, 36px)',
+        paddingRight: 'clamp(14px, 3vw, 36px)',
     },
     footer: {
-        borderTopWidth: '1.5px',
+        borderTopWidth: '1px',
         borderTopStyle: 'solid',
         borderTopColor: colors.border,
-        backgroundColor: colors.bgCard,
-        paddingTop: '24px',
-        paddingBottom: '24px',
+        backgroundColor: 'rgba(3, 9, 22, 0.94)',
+        paddingTop: '22px',
+        paddingBottom: '22px',
         paddingLeft: 'clamp(16px, 4vw, 44px)',
         paddingRight: 'clamp(16px, 4vw, 44px)',
         display: 'flex',
@@ -48,13 +50,14 @@ const styles = stylex.create({
         alignItems: 'center',
         flexWrap: 'wrap',
         gap: '14px',
-        fontFamily: fonts.body,
-        fontSize: '14px',
-        color: colors.textMuted,
+        fontFamily: fonts.display,
+        fontSize: '12px',
+        letterSpacing: '0.08em',
+        color: colors.muted,
     },
 });
 
-function loadInitialOrders(): OrderItem[] {
+function loadOrders(): OrderItem[] {
     try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -62,16 +65,16 @@ function loadInitialOrders(): OrderItem[] {
             if (Array.isArray(parsed) && parsed.length > 0) return parsed;
         }
     } catch {
-        // fallback para pedidos de demonstração
+        // usa dados iniciais
     }
     return INITIAL_DEMO_ORDERS;
 }
 
 export function App() {
-    const [view, setView] = useState<AppView>('inicio');
-    const [selectedOperator, setSelectedOperator] = useState<OperatorItem>(OPERATORS[0]);
-    const [selectedPlan, setSelectedPlan] = useState<OperatorPlan>(OPERATORS[0].plans[1] ?? OPERATORS[0].plans[0]);
-    const [orders, setOrders] = useState<OrderItem[]>(loadInitialOrders);
+    const [view, setView] = useState<AppView>('mapa');
+    const [selectedCity, setSelectedCity] = useState<CityHub>(BRAZIL_CITIES[2]); // Palmas/TO
+    const [orders, setOrders] = useState<OrderItem[]>(loadOrders);
+    const [kanbanOperatorFilter, setKanbanOperatorFilter] = useState<string | null>(null);
 
     useEffect(() => {
         try {
@@ -81,23 +84,28 @@ export function App() {
         }
     }, [orders]);
 
-    const handleSelectOffer = (op: OperatorItem, plan: OperatorPlan) => {
-        setSelectedOperator(op);
-        setSelectedPlan(plan);
+    const handleSelectCity = (city: CityHub) => {
+        setSelectedCity(city);
         setView('cadastro');
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    const handleOrderCreated = (newOrder: OrderItem) => {
-        setOrders((prev) => [newOrder, ...prev]);
+    const handleOrderCreated = (order: OrderItem) => {
+        setOrders((prev) => [order, ...prev]);
     };
 
     const handleUpdateOrder = (updated: OrderItem) => {
         setOrders((prev) => prev.map((o) => (o.id === updated.id ? updated : o)));
     };
 
-    const pendingBkoCount = orders.filter((o) => o.status === 'AGUARDANDO_BKO').length;
-    const vendorReturnCount = orders.filter((o) => o.status === 'SEM_VAGA_VENDEDOR').length;
+    const handleGoToKanban = (operatorId?: string) => {
+        setKanbanOperatorFilter(operatorId || 'TODAS');
+        setView('kanban');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const bkoCount = orders.filter((o) => o.stage === 'BKO' || o.stage === 'VENDEDOR').length;
+    const kanbanCount = orders.filter((o) => o.stage === 'OPERADORA').length;
 
     return (
         <div {...stylex.props(styles.shell)}>
@@ -107,47 +115,55 @@ export function App() {
                     setView(v);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                pendingBkoCount={pendingBkoCount}
-                vendorReturnCount={vendorReturnCount}
+                bkoCount={bkoCount}
+                kanbanCount={kanbanCount}
             />
 
             <main {...stylex.props(styles.main)}>
-                {view === 'inicio' && <HomeOffers onSelectOffer={handleSelectOffer} />}
+                {view === 'mapa' && <HomeBrazilMap onSelectCity={handleSelectCity} />}
 
                 {view === 'cadastro' && (
-                    <SimpleCadastroFlow
-                        operator={selectedOperator}
-                        plan={selectedPlan}
-                        onChangeOffer={() => {
-                            setView('inicio');
+                    <CityCadastroFlow
+                        city={selectedCity}
+                        onBackToMap={() => {
+                            setView('mapa');
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
                         onOrderCreated={handleOrderCreated}
-                        onGoToEsteira={() => {
-                            setView('esteira');
+                        onGoToBko={() => {
+                            setView('bko');
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
                     />
                 )}
 
-                {view === 'esteira' && (
+                {view === 'bko' && (
                     <EsteiraBkoVendedor
                         orders={orders}
                         onUpdateOrder={handleUpdateOrder}
-                        onNewCadastro={() => {
-                            setView('inicio');
+                        onGoToKanban={handleGoToKanban}
+                        onBackToMap={() => {
+                            setView('mapa');
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
+                    />
+                )}
+
+                {view === 'kanban' && (
+                    <KanbanOperadoras
+                        orders={orders}
+                        initialOperatorFilter={kanbanOperatorFilter}
+                        onUpdateOrder={handleUpdateOrder}
                     />
                 )}
             </main>
 
             <footer {...stylex.props(styles.footer)}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <LogoMark />
-                    <span>© 2026 • Internet fácil para toda a família • Bônus R$ 100 no PIX</span>
+                    <span>© 2026 • FIBRA ÓPTICA NACIONAL • PROVEDORES DE BAIRRO &amp; OPERADORAS</span>
                 </div>
-                <div>Laravel + React/TypeScript + StyleX (Protótipo Gráfico)</div>
+                <div>LARAVEL + REACT/TYPESCRIPT + STYLEX • MAPA → CADASTRO → BKO → KANBAN</div>
             </footer>
         </div>
     );

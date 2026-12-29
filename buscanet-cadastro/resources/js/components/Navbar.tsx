@@ -1,15 +1,15 @@
 import * as stylex from '@stylexjs/stylex';
-import { Home, FileEdit, ClipboardCheck, Gift } from 'lucide-react';
-import { colors, fonts, radii, shadows } from '../styles/tokens.stylex';
+import { Map, FileEdit, Headphones, KanbanSquare } from 'lucide-react';
+import { colors, fonts, radii } from '../styles/tokens.stylex';
 import { LogoMark } from './LogoMark';
 
-export type AppView = 'inicio' | 'cadastro' | 'esteira';
+export type AppView = 'mapa' | 'cadastro' | 'bko' | 'kanban';
 
 interface NavbarProps {
     view: AppView;
     onViewChange: (view: AppView) => void;
-    pendingBkoCount: number;
-    vendorReturnCount: number;
+    bkoCount: number;
+    kanbanCount: number;
 }
 
 const styles = stylex.create({
@@ -17,29 +17,25 @@ const styles = stylex.create({
         position: 'sticky',
         top: 0,
         zIndex: 60,
-        backgroundColor: colors.bgCard,
-        borderBottomWidth: '1.5px',
+        backgroundColor: 'rgba(3, 9, 22, 0.86)',
+        backdropFilter: 'blur(18px)',
+        borderBottomWidth: '1px',
         borderBottomStyle: 'solid',
         borderBottomColor: colors.border,
-        boxShadow: shadows.header,
         paddingTop: '12px',
         paddingBottom: '12px',
-        paddingLeft: 'clamp(14px, 4vw, 44px)',
-        paddingRight: 'clamp(14px, 4vw, 44px)',
+        paddingLeft: 'clamp(14px, 3.5vw, 44px)',
+        paddingRight: 'clamp(14px, 3.5vw, 44px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         flexWrap: 'wrap',
-        gap: '14px',
+        gap: '12px',
     },
     brandBtn: {
         backgroundColor: 'transparent',
         borderWidth: 0,
         cursor: 'pointer',
-        paddingTop: 0,
-        paddingBottom: 0,
-        paddingLeft: 0,
-        paddingRight: 0,
     },
     navGroup: {
         display: 'flex',
@@ -51,83 +47,59 @@ const styles = stylex.create({
         display: 'inline-flex',
         alignItems: 'center',
         gap: '8px',
-        minHeight: '46px',
-        paddingTop: '9px',
-        paddingBottom: '9px',
-        paddingLeft: '16px',
-        paddingRight: '16px',
-        borderRadius: radii.md,
-        borderWidth: '2px',
-        borderStyle: 'solid',
-        borderColor: 'transparent',
-        backgroundColor: {
-            default: colors.bgSoft,
-            ':hover': '#E2ECF7',
-        },
-        color: colors.textPrimary,
-        fontFamily: fonts.display,
-        fontSize: '14.5px',
-        fontWeight: 700,
-        cursor: 'pointer',
-        transition: 'all 0.2s ease',
-    },
-    navBtnActive: {
-        backgroundColor: colors.brandBlue,
-        borderColor: colors.brandBlue,
-        color: colors.white,
-    },
-    countPill: {
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        minWidth: '22px',
-        height: '22px',
-        paddingLeft: '6px',
-        paddingRight: '6px',
-        borderRadius: radii.pill,
-        backgroundColor: colors.goldAccent,
-        color: colors.textPrimary,
-        fontSize: '12px',
-        fontWeight: 800,
-    },
-    bonusChip: {
-        display: {
-            default: 'inline-flex',
-            '@media (max-width: 1080px)': 'none',
-        },
-        alignItems: 'center',
-        gap: '8px',
+        minHeight: '42px',
         paddingTop: '8px',
         paddingBottom: '8px',
         paddingLeft: '14px',
         paddingRight: '14px',
-        borderRadius: radii.pill,
-        backgroundColor: colors.bgTintGold,
-        borderWidth: '1.5px',
+        borderRadius: radii.md,
+        borderWidth: '1px',
         borderStyle: 'solid',
-        borderColor: colors.goldBorder,
-        color: colors.goldText,
+        borderColor: colors.border,
+        backgroundColor: {
+            default: 'rgba(11, 29, 58, 0.52)',
+            ':hover': 'rgba(20, 48, 92, 0.78)',
+        },
+        color: colors.textSoft,
         fontFamily: fonts.display,
-        fontSize: '13.5px',
+        fontSize: '13px',
         fontWeight: 700,
+        letterSpacing: '0.03em',
+        cursor: 'pointer',
+        transition: 'all 0.2s ease',
+    },
+    navBtnActive: {
+        backgroundColor: colors.fiberSoft,
+        borderColor: colors.fiber,
+        color: colors.fiber,
+    },
+    badge: {
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minWidth: '20px',
+        height: '20px',
+        paddingLeft: '6px',
+        paddingRight: '6px',
+        borderRadius: radii.pill,
+        backgroundColor: colors.gold,
+        color: '#030916',
+        fontSize: '11px',
+        fontWeight: 800,
+    },
+    badgeCyan: {
+        backgroundColor: colors.cyan,
     },
 });
 
-export function Navbar({
-    view,
-    onViewChange,
-    pendingBkoCount,
-    vendorReturnCount,
-}: NavbarProps) {
-    const totalEsteira = pendingBkoCount + vendorReturnCount;
-
+export function Navbar({ view, onViewChange, bkoCount, kanbanCount }: NavbarProps) {
     return (
         <header {...stylex.props(styles.header)}>
             <button
                 type="button"
-                onClick={() => onViewChange('inicio')}
+                onClick={() => onViewChange('mapa')}
                 {...stylex.props(styles.brandBtn)}
-                aria-label="Ir para o início do Busca.net"
+                aria-label="Início Busca.net"
             >
                 <LogoMark />
             </button>
@@ -135,11 +107,11 @@ export function Navbar({
             <nav {...stylex.props(styles.navGroup)} aria-label="Navegação Principal">
                 <button
                     type="button"
-                    onClick={() => onViewChange('inicio')}
-                    {...stylex.props(styles.navBtn, view === 'inicio' && styles.navBtnActive)}
+                    onClick={() => onViewChange('mapa')}
+                    {...stylex.props(styles.navBtn, view === 'mapa' && styles.navBtnActive)}
                 >
-                    <Home size={18} />
-                    <span>1. Ofertas e Operadoras</span>
+                    <Map size={16} />
+                    <span>1. Mapa por Cidade</span>
                 </button>
 
                 <button
@@ -147,27 +119,32 @@ export function Navbar({
                     onClick={() => onViewChange('cadastro')}
                     {...stylex.props(styles.navBtn, view === 'cadastro' && styles.navBtnActive)}
                 >
-                    <FileEdit size={18} />
-                    <span>2. Fazer Cadastro</span>
+                    <FileEdit size={16} />
+                    <span>2. Cadastro</span>
                 </button>
 
                 <button
                     type="button"
-                    onClick={() => onViewChange('esteira')}
-                    {...stylex.props(styles.navBtn, view === 'esteira' && styles.navBtnActive)}
+                    onClick={() => onViewChange('bko')}
+                    {...stylex.props(styles.navBtn, view === 'bko' && styles.navBtnActive)}
                 >
-                    <ClipboardCheck size={18} />
-                    <span>3. Fila BKOs &amp; Vendedor</span>
-                    {totalEsteira > 0 && (
-                        <span {...stylex.props(styles.countPill)}>{totalEsteira}</span>
+                    <Headphones size={16} />
+                    <span>3. Esteira BKO</span>
+                    {bkoCount > 0 && <span {...stylex.props(styles.badge)}>{bkoCount}</span>}
+                </button>
+
+                <button
+                    type="button"
+                    onClick={() => onViewChange('kanban')}
+                    {...stylex.props(styles.navBtn, view === 'kanban' && styles.navBtnActive)}
+                >
+                    <KanbanSquare size={16} />
+                    <span>4. Kanban Operadoras</span>
+                    {kanbanCount > 0 && (
+                        <span {...stylex.props(styles.badge, styles.badgeCyan)}>{kanbanCount}</span>
                     )}
                 </button>
             </nav>
-
-            <div {...stylex.props(styles.bonusChip)}>
-                <Gift size={16} />
-                <span>Ganhe R$ 100 no PIX após instalar!</span>
-            </div>
         </header>
     );
 }
